@@ -13713,3 +13713,228 @@ main{position:relative}
 #preloader.is-curtain.is-open .curtain-bottom {
   transform: translateY(102%);
 }
+
+/* =========================================================================
+   OPENING: HUTAN & PEGUNUNGAN MALAM BIRU–AMBER (FLY-THROUGH INTRO)
+   ========================================================================= */
+#preloader.boot-preloader.is-alpine {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: block !important;
+  background: #02040a !important;
+  overflow: hidden !important;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.85s ease, visibility 0.85s ease !important;
+}
+
+#preloader.boot-preloader.is-alpine.is-done {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.alpine-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block !important;
+  z-index: 1;
+}
+
+.alpine-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 48%,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(2, 4, 10, 0.58) 100%
+  );
+}
+
+/* Gerbang Awal: Tombol ENTER */
+.alpine-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 20px;
+  text-align: center;
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.alpine-eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: rgba(210, 184, 150, 0.78);
+  text-transform: uppercase;
+}
+
+.alpine-enter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(210, 184, 150, 0.38);
+  background: rgba(6, 14, 28, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8f5ef;
+  cursor: pointer;
+  overflow: visible;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+  box-shadow:
+    0 0 32px rgba(210, 184, 150, 0.18),
+    0 0 60px rgba(29, 79, 138, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.alpine-enter-btn:hover {
+  transform: scale(1.05);
+  border-color: rgba(230, 207, 174, 0.85);
+  background: rgba(18, 51, 95, 0.45);
+  box-shadow:
+    0 0 42px rgba(210, 184, 150, 0.42),
+    0 0 80px rgba(52, 125, 187, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.alpine-enter-btn:active {
+  transform: scale(0.97);
+}
+
+.alpine-enter-text {
+  position: relative;
+  z-index: 2;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: clamp(1rem, 2.2vw, 1.28rem);
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  text-shadow:
+    0 0 18px rgba(230, 207, 174, 0.75),
+    0 0 36px rgba(52, 125, 187, 0.55);
+}
+
+.alpine-enter-glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  border: 1px solid rgba(210, 184, 150, 0.22);
+  pointer-events: none;
+  animation: alpinePulseRing 2.8s ease-in-out infinite;
+}
+
+.alpine-hint {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Saat ENTER diklik: gerbang menghilang halus */
+#preloader.is-alpine.is-flying .alpine-gate {
+  opacity: 0;
+  transform: scale(0.9) translateY(10px);
+  pointer-events: none;
+}
+
+/* Tahap Langit Malam: Kemunculan Nama & Tagline Bercahaya */
+.alpine-title-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s ease;
+}
+
+#preloader.is-alpine.is-title .alpine-title-stage {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+
+.alpine-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 200;
+  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  line-height: 1;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 28px rgba(210, 184, 150, 0.72),
+    0 0 68px rgba(52, 125, 187, 0.55);
+}
+
+.alpine-rule {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d2b896, transparent);
+  box-shadow: 0 0 12px rgba(210, 184, 150, 0.8);
+  transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+#preloader.is-alpine.is-title .alpine-rule {
+  width: min(260px, 60vw);
+}
+
+.alpine-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: clamp(0.7rem, 1.5vw, 0.88rem);
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: rgba(230, 207, 174, 0.88);
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(52, 125, 187, 0.45);
+}
+
+@keyframes alpinePulseRing {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alpine-enter-glow {
+    animation: none;
+  }
+}
