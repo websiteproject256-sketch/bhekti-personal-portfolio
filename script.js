@@ -7201,47 +7201,445 @@ void main() {
       try { v.pause(); } catch (e) {}
     });
 
-    preloader.classList.add('boot-preloader', 'is-curtain');
+    preloader.classList.remove('is-curtain', 'is-open', 'is-done');
+    preloader.classList.add('boot-preloader', 'is-alpine');
     preloader.innerHTML =
-      '<div class="curtain-panel curtain-top" aria-hidden="true"></div>' +
-      '<div class="curtain-panel curtain-bottom" aria-hidden="true"></div>' +
-      '<div class="curtain-center">' +
-        '<div class="curtain-name">BHEKTI</div>' +
-        '<div class="curtain-seam-track"><span class="curtain-seam-fill" id="curtain-seam-fill"></span></div>' +
-        '<div class="curtain-meta">' +
-          '<span>PORTOFOLIO</span>' +
-          '<span class="curtain-percent" id="curtain-percent">00%</span>' +
-        '</div>' +
+      '<canvas class="alpine-canvas" id="alpine-intro-canvas" aria-hidden="true"></canvas>' +
+      '<div class="alpine-vignette" aria-hidden="true"></div>' +
+      '<div class="alpine-gate" id="alpine-gate">' +
+        '<span class="alpine-eyebrow">PORTOFOLIO • 2026</span>' +
+        '<button type="button" class="alpine-enter-btn" id="alpine-enter-btn" aria-label="Masuk ke portofolio">' +
+          '<span class="alpine-enter-glow" aria-hidden="true"></span>' +
+          '<span class="alpine-enter-text">ENTER</span>' +
+        '</button>' +
+        '<span class="alpine-hint">Klik ENTER untuk masuk</span>' +
+      '</div>' +
+      '<div class="alpine-title-stage" id="alpine-title-stage" aria-hidden="true">' +
+        '<div class="alpine-title">BHEKTI</div>' +
+        '<div class="alpine-rule"></div>' +
+        '<div class="alpine-subtitle">LEADER &amp; BUILDER • PORTOFOLIO</div>' +
       '</div>';
 
-    const fillEl = document.getElementById('curtain-seam-fill');
-    const pctEl = document.getElementById('curtain-percent');
+    const canvas = document.getElementById('alpine-intro-canvas');
+    const enterBtn = document.getElementById('alpine-enter-btn');
+    if (!canvas || !canvas.getContext) {
+      preloader.style.display = 'none';
+      document.body.classList.remove('is-preloading');
+      return;
+    }
+
+    const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = reduce ? 100 : 1250;
-    const startTime = performance.now();
 
-    function step(now) {
-      const t = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const pct = Math.round(eased * 100);
+    let W = 0;
+    let H = 0;
+    let dpr = 1;
+    let rafId = 0;
+    let disposed = false;
 
-      if (fillEl) fillEl.style.width = pct + '%';
-      if (pctEl) pctEl.textContent = String(pct).padStart(2, '0') + '%';
+    let stage = 'idle';
+    let flyStart = 0;
+    let flyProgress = 0;
+    let lastTime = performance.now();
 
-      if (t < 1) {
-        requestAnimationFrame(step);
-      } else {
-        setTimeout(function () {
-          preloader.classList.add('is-open');
-          document.body.classList.remove('is-preloading');
-          setTimeout(function () {
-            preloader.style.display = 'none';
-          }, 900);
-        }, 160);
+    let mx = 0;
+    let my = 0;
+    let smx = 0;
+    let smy = 0;
+
+    let seed = 4219;
+    function rand() {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    }
+
+    // 1. Bintang langit malam
+    const stars = [];
+    for (let i = 0; i < 150; i++) {
+      const tone = rand();
+      stars.push({
+        x: rand(),
+        y: rand() * 1.35 - 0.35,
+        r: 0.5 + rand() * 1.45,
+        phase: rand() * Math.PI * 2,
+        twinkle: 0.9 + rand() * 2.2,
+        color: tone > 0.72 ? '230, 207, 174' : tone > 0.45 ? '147, 197, 253' : '248, 250, 252'
+      });
+    }
+
+    // 2. Partikel bercahaya (debu amber & salju biru halus)
+    const flakes = [];
+    for (let i = 0; i < 95; i++) {
+      const isAmber = rand() > 0.48;
+      flakes.push({
+        x: rand(),
+        y: rand(),
+        r: 0.9 + rand() * 2.1,
+        vx: (rand() - 0.5) * 0.014,
+        vy: 0.02 + rand() * 0.045,
+        alpha: 0.25 + rand() * 0.65,
+        depth: 0.4 + rand() * 0.9,
+        color: isAmber ? '218, 174, 118' : '165, 208, 250'
+      });
+    }
+
+    // 3. Profil pegunungan 3 lapis
+    function makeRidge(points, baseHeight, amp, roughness) {
+      const arr = [];
+      for (let i = 0; i <= points; i++) {
+        const u = i / points;
+        const valley = 0.075 * Math.exp(-Math.pow((u - 0.5) / 0.22, 2));
+        const wave =
+          Math.sin(u * Math.PI * 3.1 + roughness) * amp * 0.55 +
+          Math.sin(u * Math.PI * 7.4 + roughness * 2.1) * amp * 0.28 +
+          Math.cos(u * Math.PI * 13.2 + roughness * 0.7) * amp * 0.14;
+        arr.push({ u: u, h: baseHeight + wave - valley });
+      }
+      return arr;
+    }
+
+    const farRidge = makeRidge(64, 0.34, 0.11, 0.8);
+    const midRidge = makeRidge(56, 0.27, 0.095, 2.3);
+    const nearRidge = makeRidge(48, 0.2, 0.07, 4.1);
+
+    // 4. Siluet hutan pinus kiri & kanan
+    const trees = [];
+    for (let i = 0; i < 42; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const cluster = rand();
+      const u = side < 0 ? 0.01 + cluster * 0.36 : 0.99 - cluster * 0.36;
+      const distFromEdge = side < 0 ? u : 1 - u;
+      const depthLayer = rand() > 0.45 ? 1 : 0;
+      const height = (0.14 + (1 - distFromEdge * 1.9) * 0.18 + rand() * 0.07) * (depthLayer ? 1.15 : 0.82);
+      trees.push({
+        u: u,
+        side: side,
+        height: Math.max(0.08, height),
+        width: 0.022 + rand() * 0.024,
+        tiers: 4 + Math.floor(rand() * 3),
+        depth: depthLayer
+      });
+    }
+    trees.sort(function (a, b) { return a.depth - b.depth; });
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function drawRidge(ridge, horizonY, shiftX, scaleY, fillStyle, rimColor) {
+      ctx.beginPath();
+      ctx.moveTo(-40, H + 40);
+      for (let i = 0; i < ridge.length; i++) {
+        const pt = ridge[i];
+        const x = (pt.u - 0.5) * (W * 1.18) + W * 0.5 + shiftX;
+        const y = horizonY - pt.h * H * scaleY;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W + 40, H + 40);
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+
+      if (rimColor) {
+        ctx.beginPath();
+        for (let i = 0; i < ridge.length; i++) {
+          const pt = ridge[i];
+          const x = (pt.u - 0.5) * (W * 1.18) + W * 0.5 + shiftX;
+          const y = horizonY - pt.h * H * scaleY;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = rimColor;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
       }
     }
 
-    requestAnimationFrame(step);
+    function drawPineTree(cx, baseY, treeH, treeW, tiers, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(cx - treeW * 0.08, baseY - treeH * 0.16, treeW * 0.16, treeH * 0.22);
+
+      for (let t = 0; t < tiers; t++) {
+        const frac = t / tiers;
+        const topY = baseY - treeH * (0.28 + frac * 0.72);
+        const botY = baseY - treeH * (0.06 + frac * 0.58);
+        const halfW = treeW * (1 - frac * 0.68);
+        ctx.beginPath();
+        ctx.moveTo(cx, topY);
+        ctx.lineTo(cx - halfW, botY);
+        ctx.lineTo(cx + halfW, botY);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    function renderFrame(now) {
+      if (disposed) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      smx += (mx - smx) * 0.05;
+      smy += (my - smy) * 0.05;
+
+      let easedFly = 0;
+      if (stage === 'flying' || stage === 'title' || stage === 'done') {
+        const flyDur = reduce ? 250 : 2100;
+        flyProgress = Math.min(1, (now - flyStart) / flyDur);
+        easedFly = easeInOutCubic(flyProgress);
+      }
+
+      const warpSpeed = stage === 'flying' ? Math.sin(flyProgress * Math.PI) : 0;
+
+      // 1. Langit malam gradasi biru–amber
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      skyGrad.addColorStop(0, '#02040a');
+      skyGrad.addColorStop(0.45, '#071429');
+      skyGrad.addColorStop(0.78, easedFly > 0.7 ? '#091930' : '#102c52');
+      skyGrad.addColorStop(1, easedFly > 0.7 ? '#040812' : '#1c2b3c');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const glowShiftY = easedFly * H * 0.55;
+      const amberGlow = ctx.createRadialGradient(
+        W * 0.76 - smx * 18,
+        H * 0.56 + glowShiftY * 0.65,
+        10,
+        W * 0.76 - smx * 18,
+        H * 0.56 + glowShiftY * 0.65,
+        Math.max(W, H) * 0.58
+      );
+      amberGlow.addColorStop(0, 'rgba(206, 136, 62, ' + (0.34 - easedFly * 0.16).toFixed(3) + ')');
+      amberGlow.addColorStop(0.45, 'rgba(176, 116, 56, ' + (0.14 - easedFly * 0.06).toFixed(3) + ')');
+      amberGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = amberGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      const blueGlow = ctx.createRadialGradient(
+        W * 0.25 + smx * 14,
+        H * 0.42 + glowShiftY * 0.35,
+        10,
+        W * 0.25 + smx * 14,
+        H * 0.42 + glowShiftY * 0.35,
+        Math.max(W, H) * 0.62
+      );
+      blueGlow.addColorStop(0, 'rgba(26, 98, 175, 0.28)');
+      blueGlow.addColorStop(0.5, 'rgba(18, 51, 95, 0.14)');
+      blueGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = blueGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Bintang langit
+      const tSec = now * 0.001;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const sx = s.x * W - smx * 10;
+        let sy = (s.y + easedFly * 0.42) * H - smy * 8;
+        sy = ((sy % H) + H) % H;
+        const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * s.twinkle + s.phase));
+        const alpha = tw * (0.55 + easedFly * 0.4);
+        ctx.fillStyle = 'rgba(' + s.color + ', ' + alpha.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Pegunungan, danau malam & hutan pinus
+      const landscapeOpacity = Math.max(0, 1 - Math.max(0, easedFly - 0.62) / 0.38);
+      if (landscapeOpacity > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = landscapeOpacity;
+
+        const baseHorizon = H * 0.77;
+        const farY = baseHorizon + easedFly * H * 0.58 - smy * 8;
+        const midY = baseHorizon + H * 0.02 + easedFly * H * 0.85 - smy * 14;
+        const nearY = baseHorizon + H * 0.05 + easedFly * H * 1.15 - smy * 20;
+
+        const horGlow = ctx.createRadialGradient(
+          W * 0.5,
+          farY - H * 0.06,
+          10,
+          W * 0.5,
+          farY - H * 0.06,
+          W * 0.52
+        );
+        horGlow.addColorStop(0, 'rgba(218, 165, 108, 0.28)');
+        horGlow.addColorStop(0.55, 'rgba(30, 86, 150, 0.18)');
+        horGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = horGlow;
+        ctx.fillRect(0, farY - H * 0.5, W, H * 0.65);
+
+        drawRidge(farRidge, farY, -smx * 12, 1 + easedFly * 0.25, '#0b1c34', 'rgba(210, 184, 150, 0.22)');
+
+        const mist1 = ctx.createLinearGradient(0, farY - H * 0.14, 0, midY + 20);
+        mist1.addColorStop(0, 'rgba(18, 51, 95, 0)');
+        mist1.addColorStop(0.65, 'rgba(32, 76, 128, 0.22)');
+        mist1.addColorStop(1, 'rgba(12, 26, 46, 0)');
+        ctx.fillStyle = mist1;
+        ctx.fillRect(0, farY - H * 0.14, W, H * 0.26);
+
+        drawRidge(midRidge, midY, -smx * 22, 1 + easedFly * 0.42, '#071324', 'rgba(91, 155, 208, 0.16)');
+        drawRidge(nearRidge, nearY, -smx * 32, 1 + easedFly * 0.55, '#040a14', null);
+
+        // Permukaan danau & kilau riak amber
+        const lakeTop = nearY - H * 0.03;
+        if (lakeTop < H) {
+          const lakeGrad = ctx.createLinearGradient(0, lakeTop, 0, H);
+          lakeGrad.addColorStop(0, '#071426');
+          lakeGrad.addColorStop(0.45, '#040b16');
+          lakeGrad.addColorStop(1, '#020408');
+          ctx.fillStyle = lakeGrad;
+          ctx.fillRect(0, lakeTop, W, H - lakeTop + 10);
+
+          for (let r = 0; r < 14; r++) {
+            const frac = r / 14;
+            const ry = lakeTop + 8 + frac * (H - lakeTop) * 0.85;
+            const rw = (W * 0.24) * (1 - frac * 0.45) * (0.85 + 0.15 * Math.sin(tSec * 1.8 + r * 1.3));
+            const rx = W * 0.5 - rw * 0.5 + Math.sin(tSec * 1.1 + r) * 10 - smx * 16;
+            ctx.fillStyle = 'rgba(218, 174, 118, ' + (0.14 * (1 - frac * 0.7)).toFixed(3) + ')';
+            ctx.fillRect(rx, ry, rw, 1.4);
+          }
+        }
+
+        // Hutan pinus siluet (membesar & menyibak keluar saat terbang)
+        const treeRefW = Math.max(420, Math.min(W, 1360));
+        for (let i = 0; i < trees.length; i++) {
+          const tr = trees[i];
+          const spreadFactor = tr.depth ? 0.52 : 0.3;
+          const dropFactor = tr.depth ? 1.55 : 1.18;
+          const zoomFactor = 1 + easedFly * (tr.depth ? 1.15 : 0.7);
+          const tx =
+            tr.u * W +
+            tr.side * easedFly * W * spreadFactor -
+            smx * (tr.depth ? 46 : 28);
+          const ty =
+            (tr.depth ? H * 1.03 : nearY + H * 0.04) +
+            easedFly * H * dropFactor -
+            smy * (tr.depth ? 26 : 16);
+          const th = tr.height * H * zoomFactor;
+          const tw = tr.width * treeRefW * zoomFactor;
+          const color = tr.depth ? '#02050a' : '#050d1a';
+          drawPineTree(tx, ty, th, tw, tr.tiers, color);
+        }
+
+        ctx.restore();
+      }
+
+      // 4. Partikel bercahaya (melayang saat diam -> melesat ke bawah saat terbang)
+      const speedMult = 1 + warpSpeed * 18;
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.x += f.vx * dt;
+        f.y += f.vy * f.depth * speedMult * dt;
+
+        if (f.y > 1.08) {
+          f.y = -0.06;
+          f.x = Math.random();
+        }
+        if (f.x < -0.05) f.x = 1.05;
+        if (f.x > 1.05) f.x = -0.05;
+
+        const fx = f.x * W - smx * 24 * f.depth;
+        const fy = f.y * H - smy * 16 * f.depth;
+
+        if (warpSpeed > 0.08) {
+          const streakLen = f.r * (2 + warpSpeed * 16 * f.depth);
+          ctx.strokeStyle = 'rgba(' + f.color + ', ' + (f.alpha * 0.85).toFixed(3) + ')';
+          ctx.lineWidth = Math.max(1, f.r * 0.75);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(fx, fy - streakLen);
+          ctx.lineTo(fx, fy);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(' + f.color + ', ' + f.alpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function onMouseMove(e) {
+      if (!W || !H) return;
+      mx = (e.clientX / W - 0.5) * 2;
+      my = (e.clientY / H - 0.5) * 2;
+    }
+
+    function cleanup() {
+      disposed = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMouseMove);
+      document.removeEventListener('keydown', onKeyDown);
+    }
+
+    function launchIntro() {
+      if (stage !== 'idle') return;
+      stage = 'flying';
+      flyStart = performance.now();
+      preloader.classList.add('is-flying');
+
+      if (reduce) {
+        preloader.classList.add('is-title');
+        setTimeout(function () {
+          stage = 'done';
+          preloader.classList.add('is-done');
+          document.body.classList.remove('is-preloading');
+          setTimeout(function () {
+            cleanup();
+            preloader.style.display = 'none';
+          }, 500);
+        }, 650);
+        return;
+      }
+
+      // Munculkan nama & tagline di langit berbintang
+      setTimeout(function () {
+        if (disposed) return;
+        stage = 'title';
+        preloader.classList.add('is-title');
+      }, 1550);
+
+      // Masuk mulus ke halaman utama & jatuhkan kartu Lanyard 3D
+      setTimeout(function () {
+        if (disposed) return;
+        stage = 'done';
+        preloader.classList.add('is-done');
+        document.body.classList.remove('is-preloading');
+        setTimeout(function () {
+          cleanup();
+          preloader.style.display = 'none';
+        }, 850);
+      }, 3350);
+    }
+
+    function onKeyDown(e) {
+      if (stage === 'idle' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        launchIntro();
+      }
+    }
+
+    if (enterBtn) {
+      enterBtn.addEventListener('click', launchIntro);
+    }
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', onMouseMove, { passive: true });
+    document.addEventListener('keydown', onKeyDown);
+
+    resize();
+    rafId = requestAnimationFrame(renderFrame);
   }
   function bootAiTheme() {
     enforceDarkOnly();
