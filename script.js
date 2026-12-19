@@ -7636,3 +7636,423 @@ void main() {
   }
 })();
 
+/* =========================================================================
+   FOLD TEXT ANIMATION — VANILLA JS PORT (TANPA DEPENDENCY)
+   ========================================================================= */
+(function () {
+  const FOLD_TEXT_CONFIG = {
+    targetText: 'Selamat Datang di Portofolio Saya',
+    splitBy: 'char',        // 'char' | 'word' | 'line'
+    hinge: 'top',           // 'top' | 'bottom' | 'left' | 'right'
+    foldStyle: 'paper',     // 'paper' | 'blinds' | 'flip'
+    duration: 0.65,
+    stagger: 0.045,
+    staggerFrom: 'start',   // 'start' | 'end' | 'center'
+    foldAngle: 92,
+    perspective: 700,
+    creaseShading: 0.55,
+    trigger: 'mount',       // 'mount' | 'scroll' | 'hover' | 'loop'
+    loopDelay: 1.4,
+    hoverRefold: false,     // ubah ke true kalau mau huruf melipat saat disentuh kursor
+    refoldRadius: 140,
+    refoldAngle: 45
+  };
+
+  const HINGES = {
+    top: { origin: '50% 0%', axis: 'rotateX', sign: -1 },
+    bottom: { origin: '50% 100%', axis: 'rotateX', sign: 1 },
+    left: { origin: '0% 50%', axis: 'rotateY', sign: 1 },
+    right: { origin: '100% 50%', axis: 'rotateY', sign: -1 }
+  };
+
+  const SLATS = {
+    rotateX: {
+      origins: ['50% 25%', '50% 75%'],
+      clips: ['inset(-40% -20% 50% -20%)', 'inset(50% -20% -40% -20%)']
+    },
+    rotateY: {
+      origins: ['25% 50%', '75% 50%'],
+      clips: ['inset(-40% 50% -40% -20%)', 'inset(-40% -20% -40% 50%)']
+    }
+  };
+
+  const FOLD_STYLES = ['paper', 'blinds', 'flip'];
+  const SLAT_DELAY = 0.24;
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function easePower3Out(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easePower2In(t) {
+    return t * t;
+  }
+
+  function easePower1Out(t) {
+    return 1 - (1 - t) * (1 - t);
+  }
+
+  function easePower1In(t) {
+    return t * t;
+  }
+
+  function findWelcomeElement(targetText) {
+    const explicit = document.querySelector('[data-fold-welcome]');
+    if (explicit) return explicit;
+
+    const normalizedTarget = targetText.replace(/\s+/g, ' ').trim().toLowerCase();
+    const candidates = document.querySelectorAll('h1, h2, h3, h4, p, span, div');
+    let match = null;
+
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      if (el.closest('#preloader') || el.dataset.foldTextMounted === 'true') continue;
+      const text = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      if (text === normalizedTarget) {
+        // Pilih elemen terdalam supaya tidak menimpa pembungkus besar
+        match = el;
+      }
+    }
+    return match;
+  }
+
+  function mountFoldText(targetEl, options) {
+    if (!targetEl || targetEl.dataset.foldTextMounted === 'true') return;
+    targetEl.dataset.foldTextMounted = 'true';
+
+    const rawHtml = targetEl.innerHTML || '';
+    const textWithBreaks = rawHtml
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&amp;/g, '&')
+      .replace(/&nbsp;/g, ' ')
+      .trim();
+
+    const text = textWithBreaks || options.targetText;
+    const safeHinge = HINGES[options.hinge] ? options.hinge : 'top';
+    const hingeConfig = HINGES[safeHinge];
+    const safeStyle = FOLD_STYLES.indexOf(options.foldStyle) !== -1 ? options.foldStyle : 'paper';
+    const safeCrease = clamp(options.creaseShading, 0, 1);
+    const safeAngle = clamp(options.foldAngle, 0, 180);
+    const safeStagger = Math.max(0, options.stagger);
+    const safeDelay = Math.max(0, options.loopDelay);
+    const safeRadius = Math.max(1, options.refoldRadius);
+    const safeRefold = clamp(options.refoldAngle, 0, 180);
+    const startsFolded = options.trigger !== 'hover';
+
+    const root = document.createElement('span');
+    root.className = 'fold-text';
+    root.style.setProperty('--fold-perspective', Math.max(120, options.perspective) + 'px');
+
+    const srOnly = document.createElement('span');
+    srOnly.className = 'fold-text-sr-only';
+    srOnly.textContent = text;
+
+    const visual = document.createElement('span');
+    visual.className = 'fold-text-visual';
+    visual.setAttribute('aria-hidden', 'true');
+
+    function createPieceSegment(content, isLine) {
+      const seg = document.createElement('span');
+      seg.className = 'fold-text-segment';
+      if (isLine) seg.setAttribute('data-fold-split', 'line');
+
+      const piece = document.createElement('span');
+      piece.className = 'fold-text-piece';
+      piece.setAttribute('data-fold-hinge', safeHinge);
+      piece.setAttribute('data-fold-style', safeStyle);
+      if (startsFolded) piece.style.opacity = '0';
+
+      if (safeStyle === 'blinds') {
+        const slatA = document.createElement('span');
+        slatA.className = 'fold-text-slat';
+        slatA.setAttribute('data-fold-text', content);
+        slatA.textContent = content;
+
+        const slatB = document.createElement('span');
+        slatB.className = 'fold-text-slat';
+        slatB.setAttribute('data-fold-slat', 'b');
+        slatB.setAttribute('data-fold-text', content);
+        slatB.textContent = content;
+
+        piece.appendChild(slatA);
+        piece.appendChild(slatB);
+      } else {
+        piece.setAttribute('data-fold-text', content);
+        piece.textContent = content;
+      }
+
+      seg.appendChild(piece);
+      return seg;
+    }
+
+    if (options.splitBy === 'line') {
+      text.split('\n').forEach(function (line) {
+        visual.appendChild(createPieceSegment(line || '\u00A0', true));
+      });
+    } else {
+      text.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          part.split('\n').forEach(function (spaces, idx) {
+            if (idx > 0) visual.appendChild(document.createElement('br'));
+            if (spaces) visual.appendChild(document.createTextNode(spaces));
+          });
+          return;
+        }
+        if (options.splitBy === 'word') {
+          visual.appendChild(createPieceSegment(part, false));
+          return;
+        }
+        const wordWrap = document.createElement('span');
+        wordWrap.className = 'fold-text-word';
+        Array.from(part).forEach(function (ch) {
+          wordWrap.appendChild(createPieceSegment(ch, false));
+        });
+        visual.appendChild(wordWrap);
+      });
+    }
+
+    root.appendChild(srOnly);
+    root.appendChild(visual);
+    targetEl.innerHTML = '';
+    targetEl.appendChild(root);
+
+    const elements = Array.from(root.querySelectorAll('.fold-text-piece'));
+    if (!elements.length) return;
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const axis = hingeConfig.axis;
+    const sign = hingeConfig.sign;
+    const origin = hingeConfig.origin;
+    const slats = SLATS[axis];
+    const unfoldEase = reduceMotion ? easePower1Out : easePower3Out;
+    const foldEase = reduceMotion ? easePower1In : easePower2In;
+    const angle = reduceMotion ? 0 : safeStyle === 'flip' ? 180 : safeAngle;
+    const crease = reduceMotion ? 0 : safeCrease;
+    const refold = options.hoverRefold && !reduceMotion ? safeRefold : 0;
+    const lift = safeStyle === 'flip' && !reduceMotion ? 0.45 : 0;
+    const unfoldDuration = reduceMotion ? Math.min(options.duration, 0.22) : options.duration;
+    const eachStagger = reduceMotion ? Math.min(safeStagger, 0.02) : safeStagger;
+    const count = elements.length;
+
+    const pieces = elements.map(function (element, idx) {
+      const parts = safeStyle === 'blinds' ? Array.from(element.children) : [element];
+      if (safeStyle === 'blinds') {
+        element.style.opacity = '1';
+        parts.forEach(function (part, i) {
+          part.style.transformOrigin = slats.origins[i];
+          if (i > 0) part.style.clipPath = slats.clips[i];
+        });
+      } else {
+        element.style.transformOrigin = safeStyle === 'flip' ? '50% 50%' : origin;
+        element.style.backfaceVisibility = safeStyle === 'flip' ? 'visible' : '';
+      }
+
+      let delay = idx * eachStagger;
+      if (options.staggerFrom === 'end') delay = (count - 1 - idx) * eachStagger;
+      else if (options.staggerFrom === 'center') delay = Math.abs(idx - (count - 1) / 2) * eachStagger;
+
+      return { element: element, parts: parts, delay: delay, t: startsFolded ? 0 : 1, f: 0, r: 0, aim: 0 };
+    });
+
+    const maxDelay = pieces.reduce(function (m, p) { return Math.max(m, p.delay); }, 0);
+
+    function shade(progress, tilt) {
+      return String(crease * clamp(1 - progress + tilt / 90, 0, 1));
+    }
+
+    function render() {
+      for (let i = 0; i < pieces.length; i++) {
+        const piece = pieces[i];
+        const tilt = piece.r * refold;
+
+        if (safeStyle === 'blinds') {
+          let resting = tilt < 0.05;
+          for (let j = 0; j < piece.parts.length; j++) {
+            const part = piece.parts[j];
+            const offset = j * SLAT_DELAY;
+            const open = unfoldEase(clamp((piece.t - offset) / (1 - SLAT_DELAY), 0, 1));
+            const close = foldEase(clamp((piece.f - offset) / (1 - SLAT_DELAY), 0, 1));
+            const progress = open * (1 - close);
+            if (Math.abs(1 - progress) > 0.002) resting = false;
+            part.style.transform = axis + '(' + (sign * ((1 - progress) * angle + tilt)) + 'deg)';
+            part.style.opacity = String(clamp(progress, 0, 1));
+            part.style.setProperty('--fold-crease', shade(progress, tilt));
+          }
+          piece.parts[0].style.clipPath = resting ? 'none' : slats.clips[0];
+          piece.parts[1].style.visibility = resting ? 'hidden' : 'visible';
+          continue;
+        }
+
+        const progress = unfoldEase(piece.t) * (1 - foldEase(piece.f));
+        const rise = lift * Math.sin(Math.PI * clamp(progress, 0, 1));
+        const turn = axis + '(' + (sign * ((1 - progress) * angle + tilt)) + 'deg)';
+        piece.element.style.transform = rise > 0.001 ? 'translateZ(' + rise + 'em) ' + turn : turn;
+        piece.element.style.opacity = String(clamp(progress, 0, 1));
+        piece.element.style.setProperty('--fold-crease', shade(progress, tilt));
+      }
+    }
+
+    let playRaf = 0;
+    function play(loop) {
+      if (playRaf) cancelAnimationFrame(playRaf);
+      let cycleStart = performance.now();
+      const foldDuration = unfoldDuration * 0.75;
+      const unfoldEnd = unfoldDuration + maxDelay;
+      const foldStart = unfoldEnd + safeDelay;
+      const foldEnd = foldStart + foldDuration + maxDelay;
+      const cycleTotal = foldEnd + 0.35;
+
+      function tick(now) {
+        const elapsed = (now - cycleStart) / 1000;
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          p.t = clamp((elapsed - p.delay) / Math.max(0.001, unfoldDuration), 0, 1);
+          p.f = loop && elapsed >= foldStart
+            ? clamp((elapsed - foldStart - p.delay) / Math.max(0.001, foldDuration), 0, 1)
+            : 0;
+        }
+        render();
+
+        if (loop) {
+          if (elapsed >= cycleTotal) cycleStart = now;
+          playRaf = requestAnimationFrame(tick);
+        } else if (elapsed < unfoldEnd + 0.05) {
+          playRaf = requestAnimationFrame(tick);
+        } else {
+          playRaf = 0;
+        }
+      }
+
+      playRaf = requestAnimationFrame(tick);
+    }
+
+    function runAfterPreloader(callback) {
+      if (!document.body.classList.contains('is-preloading')) {
+        setTimeout(callback, 120);
+        return;
+      }
+      let triggered = false;
+      function fire() {
+        if (triggered) return;
+        triggered = true;
+        observer.disconnect();
+        setTimeout(callback, 220);
+      }
+      const observer = new MutationObserver(function () {
+        if (!document.body.classList.contains('is-preloading')) fire();
+      });
+      observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      setTimeout(fire, 7000);
+    }
+
+    render();
+
+    if (options.trigger === 'hover') {
+      root.addEventListener('mouseenter', function () { play(false); });
+    } else if (options.trigger === 'scroll' && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (entries) {
+        if (entries[0] && entries[0].isIntersecting) {
+          io.disconnect();
+          runAfterPreloader(function () { play(false); });
+        }
+      }, { threshold: 0.2 });
+      io.observe(root);
+    } else {
+      runAfterPreloader(function () { play(options.trigger === 'loop'); });
+    }
+
+    // Interaksi lipat lembut saat didekati kursor (aktif jika hoverRefold: true)
+    if (refold) {
+      let pointer = null;
+      let centers = null;
+      let measured = null;
+      let relaxRaf = 0;
+      let lastRelax = 0;
+
+      function measure(box) {
+        centers = pieces.map(function (piece) {
+          const rect = piece.element.parentElement.getBoundingClientRect();
+          return { x: rect.left - box.left + rect.width / 2, y: rect.top - box.top + rect.height / 2 };
+        });
+        measured = { width: box.width, height: box.height };
+      }
+
+      function relax(now) {
+        const dt = Math.min(now - lastRelax, 64) / 1000;
+        lastRelax = now;
+        let moving = false;
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          const rate = p.aim > p.r ? 14 : 6;
+          p.r += (p.aim - p.r) * (1 - Math.exp(-rate * dt));
+          if (Math.abs(p.aim - p.r) > 0.001) moving = true;
+          else p.r = p.aim;
+        }
+        render();
+        if (moving) relaxRaf = requestAnimationFrame(relax);
+        else relaxRaf = 0;
+      }
+
+      function aim() {
+        const box = root.getBoundingClientRect();
+        const near =
+          pointer &&
+          pointer.x > box.left - safeRadius &&
+          pointer.x < box.right + safeRadius &&
+          pointer.y > box.top - safeRadius &&
+          pointer.y < box.bottom + safeRadius;
+
+        if (near && (!centers || Math.abs(box.width - measured.width) + Math.abs(box.height - measured.height) > 1)) {
+          measure(box);
+        }
+
+        let changed = false;
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          let val = 0;
+          if (near) {
+            const c = centers[i];
+            const dist = Math.hypot(box.left + c.x - pointer.x, box.top + c.y - pointer.y) / safeRadius;
+            if (dist < 1) val = 1 - dist * dist * (3 - 2 * dist);
+          }
+          if (val !== p.aim) changed = true;
+          p.aim = val;
+        }
+
+        if (changed && !relaxRaf) {
+          lastRelax = performance.now();
+          relaxRaf = requestAnimationFrame(relax);
+        }
+      }
+
+      window.addEventListener('pointermove', function (e) {
+        pointer = { x: e.clientX, y: e.clientY };
+        aim();
+      }, { passive: true });
+      window.addEventListener('scroll', function () {
+        if (pointer) aim();
+      }, { passive: true, capture: true });
+      document.documentElement.addEventListener('pointerleave', function () {
+        pointer = null;
+        aim();
+      });
+    }
+  }
+
+  function initWelcomeFoldText() {
+    const el = findWelcomeElement(FOLD_TEXT_CONFIG.targetText);
+    if (el) mountFoldText(el, FOLD_TEXT_CONFIG);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWelcomeFoldText);
+  } else {
+    initWelcomeFoldText();
+  }
+  window.addEventListener('load', initWelcomeFoldText);
+})();
