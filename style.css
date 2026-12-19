@@ -75,7 +75,7 @@ html{
 }
 
 body{
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.65;
@@ -183,7 +183,7 @@ main,
 
 .preloader-eyebrow{
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.28em;
   color: #10b981;
   margin-bottom: 0.9rem;
@@ -196,7 +196,7 @@ main,
   flex-direction: column;
   gap: 0.2rem;
   font-size: clamp(1.9rem, 5.2vw, 3.3rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
   margin-bottom: 1.8rem;
@@ -227,7 +227,7 @@ main,
 .preloader-label,
 .preloader-percent{
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #9eb0c3;
   min-width: 52px;
 }
@@ -388,7 +388,7 @@ main,
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 600;
   box-shadow: var(--shadow-sm);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -486,7 +486,7 @@ main,
   padding: 0.78rem 1.35rem;
   border-radius: 12px;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 
@@ -554,7 +554,7 @@ main,
   margin-inline: 0.12rem;
   border-radius: 6px;
   font-size: 0.77em;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--gold-soft);
   color: var(--gold-bright);
   border: 1px dashed var(--border-strong);
@@ -573,7 +573,7 @@ main,
 
 .section-big-title{
   font-size: clamp(2rem, 4.4vw, 3rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.025em;
   background: linear-gradient(135deg, var(--gold-bright), var(--emerald));
   -webkit-background-clip: text;
@@ -611,7 +611,7 @@ main,
   background: var(--gold-soft);
   border: 1px solid var(--border-strong);
   color: var(--gold-bright);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.15rem;
   display: flex;
   align-items: center;
@@ -620,7 +620,7 @@ main,
 
 .photo-placeholder-title{
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -659,7 +659,7 @@ main,
   display: flex;
   flex-direction: column;
   font-size: clamp(2.35rem, 5.5vw, 4.1rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.03em;
   margin-bottom: 1.15rem;
@@ -679,7 +679,7 @@ main,
 .hero-typewriter-row{
   min-height: 1.8rem;
   font-size: clamp(1rem, 2.2vw, 1.25rem);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--emerald);
   margin-bottom: 1rem;
   display: flex;
@@ -719,7 +719,7 @@ main,
 
 .findme-label{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--text-soft);
   text-transform: uppercase;
@@ -742,7 +742,7 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-muted);
   transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -775,7 +775,7 @@ main,
 
 .widget-title{
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -816,7 +816,7 @@ main,
   border-radius: 12px;
   background: linear-gradient(135deg, var(--gold), var(--emerald));
   color: #080e16;
-  font-weight: 800;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -831,7 +831,7 @@ main,
 
 .widget-banner-info strong{
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   white-space: nowrap;
   overflow: hidden;
@@ -871,7 +871,7 @@ main,
 .widget-stat-num{
   min-width: 68px;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
 }
@@ -907,14 +907,14 @@ main,
 .about-greet{
   display: inline-block;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   margin-bottom: 0.35rem;
 }
 
 .about-name{
   font-size: clamp(1.75rem, 3.6vw, 2.55rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   margin-bottom: 0.75rem;
 }
@@ -1038,7 +1038,7 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 2.1rem;
-  font-weight: 800;
+  font-weight: 600;
   border: 2px solid var(--gold);
   background: rgba(16, 24, 32, 0.7);
   color: var(--gold-bright);
@@ -1053,7 +1053,7 @@ main,
 
 .demo-portrait-label{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 0.24rem 0.68rem;
@@ -1096,7 +1096,7 @@ main,
 
 .subsec-heading{
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 1.15rem;
   display: flex;
   align-items: center;
@@ -1126,7 +1126,7 @@ main,
 
 .edu-school{
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   margin-bottom: 0.25rem;
 }
@@ -1183,7 +1183,7 @@ main,
 
 .hadith-card p{
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 0.35rem;
 }
 
@@ -1238,12 +1238,12 @@ main,
 
 .exp-role{
   font-size: 1.02rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .exp-period{
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   padding: 0.2rem 0.6rem;
@@ -1253,7 +1253,7 @@ main,
 
 .exp-org{
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
   margin-bottom: 0.55rem;
 }
@@ -1359,7 +1359,7 @@ main,
 
 .glare-number{
   font-size: 2.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
 }
@@ -1370,7 +1370,7 @@ main,
 
 .glare-label{
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text);
@@ -1415,7 +1415,7 @@ main,
   padding: 0.85rem 0.75rem;
   border-radius: 13px;
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   border: 1px solid transparent;
   transition: color 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
@@ -1506,7 +1506,7 @@ main,
 .project-tag{
   align-self: flex-start;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   padding: 0.22rem 0.62rem;
@@ -1516,7 +1516,7 @@ main,
 
 .project-title{
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.45rem;
 }
 
@@ -1534,7 +1534,7 @@ main,
   padding-top: 0.85rem;
   border-top: 1px solid var(--border);
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
@@ -1553,7 +1553,7 @@ main,
 .ongoing-badge{
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-bright);
@@ -1562,7 +1562,7 @@ main,
 
 .ongoing-title{
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.3rem;
 }
 
@@ -1632,7 +1632,7 @@ main,
 
 .timeline-year{
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   background: var(--gold-soft);
   padding: 0.18rem 0.58rem;
@@ -1641,13 +1641,13 @@ main,
 
 .timeline-role{
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--emerald);
 }
 
 .timeline-title{
   font-size: 1.04rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.3rem;
 }
 
@@ -1680,7 +1680,7 @@ main,
 
 .skill-proof-card h4{
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   margin-bottom: 0.35rem;
 }
@@ -1696,7 +1696,7 @@ main,
 
 .tech-stack-heading{
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.9rem;
   color: var(--emerald);
 }
@@ -1735,13 +1735,13 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
 .tech-tile span{
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Tab 4: Di Luar Kerja (Lari & Alam) */
@@ -1768,7 +1768,7 @@ main,
 
 .personal-card h3{
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.45rem;
 }
 
@@ -1855,7 +1855,7 @@ main,
 
 .panel-title-accent{
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   margin-bottom: 0.35rem;
 }
@@ -1877,7 +1877,7 @@ main,
 
 .field-label{
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   margin-bottom: -0.45rem;
 }
@@ -1989,13 +1989,13 @@ main,
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .findme-card-title{
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
   display: block;
 }
 
@@ -2036,7 +2036,7 @@ main,
 
 .comments-title{
   font-size: 1.12rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .comments-count{
@@ -2046,7 +2046,7 @@ main,
 
 .comments-mode-pill{
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   padding: 0.25rem 0.65rem;
@@ -2076,7 +2076,7 @@ main,
   color: var(--emerald);
   border: 1px solid var(--border-emerald);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2113,7 +2113,7 @@ main,
   background: rgba(239, 68, 68, 0.16);
   color: #f87171;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .upload-hint{
@@ -2163,7 +2163,7 @@ main,
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold), var(--emerald));
   color: #080e16;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.9rem;
   display: flex;
   align-items: center;
@@ -2194,7 +2194,7 @@ main,
 
 .comment-author{
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -2202,7 +2202,7 @@ main,
 
 .comment-pin-badge{
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.12rem 0.48rem;
   border-radius: 999px;
   background: var(--gold-soft);
@@ -2242,7 +2242,7 @@ main,
 }
 
 .back-top{
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
@@ -2311,7 +2311,7 @@ main,
 
 .modal-title{
   font-size: clamp(1.35rem, 3vw, 1.85rem);
-  font-weight: 800;
+  font-weight: 600;
   margin: 0.45rem 0 0.35rem;
 }
 
@@ -2334,7 +2334,7 @@ main,
 
 .modal-section h4{
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--emerald);
@@ -2369,7 +2369,7 @@ main,
   border: 1px solid var(--gold);
   color: var(--text);
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
@@ -2422,7 +2422,7 @@ main,
   align-items: center;
   gap: 0.45rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
   padding: 0.34rem 0.72rem;
   border-radius: 999px;
@@ -2559,7 +2559,7 @@ main,
   padding: 0.26rem 0.65rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #080e16;
   background: linear-gradient(135deg, var(--gold), var(--gold-bright));
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
@@ -2596,7 +2596,7 @@ main,
 
 .stack-ph-file{
   font-size: 0.64rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
   max-width: 100%;
   overflow: hidden;
@@ -2624,7 +2624,7 @@ main,
 
 .lightbox-title{
   font-size: clamp(1.1rem, 2.4vw, 1.45rem);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .lightbox-meta{
@@ -2640,7 +2640,7 @@ main,
   padding: 0.22rem 0.65rem;
   border-radius: 999px;
   font-size: 0.76rem;
-  font-weight: 800;
+  font-weight: 600;
   background: var(--emerald-soft);
   color: var(--emerald);
   border: 1px solid var(--border-emerald);
@@ -2717,7 +2717,7 @@ main,
 
 .lightbox-file-pill{
   font-size: 0.73rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
   background: var(--gold-soft);
   padding: 0.16rem 0.55rem;
@@ -2780,7 +2780,7 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   background: linear-gradient(135deg, #162433, #0b141e);
 }
@@ -2823,7 +2823,7 @@ main,
 
 .travel-meta-pill{
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.28rem 0.72rem;
   border-radius: 999px;
   background: rgba(8, 14, 22, 0.48);
@@ -2866,7 +2866,7 @@ main,
   padding: 0.44rem 0.9rem;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   background: rgba(8, 14, 22, 0.45);
   border: 1px solid var(--border);
@@ -2944,7 +2944,7 @@ main,
 
 .travel-modal-date{
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
@@ -2954,7 +2954,7 @@ main,
 
 .travel-modal-name{
   font-size: 1.02rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-bottom: 0.35rem;
 }
 
@@ -3165,7 +3165,7 @@ main,
 
 .constellation-level{
   font-size: 0.69rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.15rem 0.56rem;
@@ -3185,13 +3185,13 @@ main,
 
 .constellation-year{
   font-size: 0.77rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-soft);
 }
 
 .constellation-school{
   font-size: 1.03rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   line-height: 1.3;
   margin-bottom: 0.18rem;
@@ -3289,7 +3289,7 @@ main,
   align-items: center;
   gap: 0.35rem;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--gold-bright);
   white-space: nowrap;
@@ -3467,7 +3467,7 @@ main,
 
 .folder-role{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   border: 1px solid var(--border-emerald);
@@ -3491,7 +3491,7 @@ main,
 
 .folder-title{
   font-size: 1.04rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.28;
   color: var(--text);
   display: -webkit-box;
@@ -3510,7 +3510,7 @@ main,
   padding-top: 0.55rem;
   border-top: 1px solid var(--border);
   font-size: 0.77rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .folder-count{
@@ -3844,7 +3844,7 @@ main,
 
 .editorial-kicker{
   font-size: 0.69rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-soft);
@@ -3859,7 +3859,7 @@ main,
 
 .editorial-title{
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.38;
   color: var(--text);
   letter-spacing: -0.01em;
@@ -4000,7 +4000,7 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
@@ -4025,7 +4025,7 @@ main,
   align-items: center;
   gap: 0.32rem;
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   line-height: 1.2;
 }
@@ -4118,7 +4118,7 @@ main,
   padding: 0.24rem 0.65rem;
   border-radius: 999px;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f3f6fa;
   background: rgba(8, 14, 22, 0.74);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -4285,7 +4285,7 @@ main,
 
 .ig-liked-note{
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -4300,13 +4300,13 @@ main,
 }
 
 .ig-caption-author{
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   margin-right: 0.35rem;
 }
 
 .ig-caption-event{
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
@@ -4336,7 +4336,7 @@ main,
 
 .ig-slide-note-label{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   margin-right: 0.35rem;
 }
@@ -4360,7 +4360,7 @@ main,
    ========================================================================= */
 .ig-action-count{
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -4379,13 +4379,13 @@ main,
   justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-soft);
 }
 
 .ig-comments-toggle{
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--emerald);
   cursor: pointer;
 }
@@ -4431,7 +4431,7 @@ main,
   background: linear-gradient(135deg, var(--gold), var(--emerald));
   color: #080e16;
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4452,7 +4452,7 @@ main,
 }
 
 .ig-comment-user{
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   margin-right: 0.35rem;
 }
@@ -4533,7 +4533,7 @@ main,
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #080e16;
   background: linear-gradient(135deg, var(--gold), var(--gold-bright));
   flex-shrink: 0;
@@ -4623,7 +4623,7 @@ main,
   padding: 0.24rem 0.68rem;
   border-radius: 999px;
   font-size: 0.71rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   border: 1px solid var(--border-emerald);
@@ -4655,7 +4655,7 @@ main,
   padding: 0.22rem 0.6rem;
   border-radius: 999px;
   font-size: 0.71rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   background: var(--gold-soft);
   border: 1px solid var(--border-strong);
@@ -4724,7 +4724,7 @@ main,
 
 .showcase-title{
   font-size: 1.14rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   margin-bottom: 0.45rem;
   line-height: 1.28;
@@ -4752,7 +4752,7 @@ main,
 
 .showcase-tech-chip{
   font-size: 0.71rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.18rem 0.56rem;
   border-radius: 999px;
   color: var(--text-muted);
@@ -4771,7 +4771,7 @@ main,
   padding-top: 0.85rem;
   border-top: 1px solid var(--border);
   font-size: 0.83rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
 }
 
@@ -4803,7 +4803,7 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--gold-bright);
   background: linear-gradient(145deg, #162434, #0c1520);
 }
@@ -4839,7 +4839,7 @@ main,
 
 .proj-study-kicker{
   font-size: 0.67rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--emerald);
@@ -4847,7 +4847,7 @@ main,
 
 .proj-study-label{
   font-size: 0.87rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
   transition: color 0.2s ease;
 }
@@ -4916,7 +4916,7 @@ main,
 
 .proj-study-item h5{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--emerald);
@@ -4982,7 +4982,7 @@ main,
   padding: 0.24rem 0.68rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f3f6fa;
   background: rgba(8, 14, 22, 0.78);
   border: 1px solid rgba(212, 175, 55, 0.45);
@@ -5026,7 +5026,7 @@ main,
 
 .ig-video-link-pill{
   font-size: 0.73rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   border: 1px solid var(--border-emerald);
@@ -5182,7 +5182,7 @@ main,
 
 .ig-reel-fallback-file{
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.03em;
   color: rgba(243, 246, 250, 0.78);
   padding: 0.2rem 0.65rem;
@@ -5238,7 +5238,7 @@ main,
   padding: 0.28rem 0.72rem;
   border-radius: 999px;
   font-size: 0.71rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #ecfdf5;
   background: rgba(8, 14, 22, 0.62);
   border: 1px solid rgba(52, 211, 153, 0.42);
@@ -5257,7 +5257,7 @@ main,
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f5dc7b;
   background: rgba(8, 14, 22, 0.68);
   border: 1px solid rgba(212, 175, 55, 0.48);
@@ -5290,7 +5290,7 @@ main,
 
 .ig-reel-title{
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f3f6fa;
   line-height: 1.25;
 }
@@ -5339,7 +5339,7 @@ main,
   padding: 0.56rem 0.85rem;
   border-radius: 11px;
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #080e16;
   background: linear-gradient(135deg, #d4af37, #f2d472);
   box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
@@ -5437,7 +5437,7 @@ main,
 
 .ig-prof-handle{
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
@@ -5512,7 +5512,7 @@ main,
   align-items: center;
   justify-content: center;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f2d472;
 }
 
@@ -5535,7 +5535,7 @@ main,
 
 .ig-prof-name{
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   margin-bottom: 0.45rem;
   white-space: nowrap;
@@ -5557,7 +5557,7 @@ main,
 
 .ig-prof-stat strong{
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 600;
   color: inherit;
 }
 
@@ -5634,7 +5634,7 @@ main,
   padding: 0.22rem 0.58rem;
   border-radius: 999px;
   font-size: 0.71rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #e4ecf4;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -5660,7 +5660,7 @@ main,
   background: #4a5df9;
   color: #ffffff;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   transition: background-color 0.2s ease, transform 0.18s ease;
 }
@@ -5676,7 +5676,7 @@ main,
   background: #252b34;
   color: #f3f6fa;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   transition: background-color 0.2s ease, transform 0.18s ease;
 }
@@ -5840,7 +5840,7 @@ main,
 
 .ig-prof-tile-ph-name{
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   max-width: 100%;
   overflow: hidden;
@@ -5986,7 +5986,7 @@ main,
 
 .cert-doc-year{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
   padding: 0.2rem 0.62rem;
   border-radius: 999px;
@@ -6010,7 +6010,7 @@ main,
   align-items: center;
   gap: 0.3rem;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--emerald);
   background: var(--emerald-soft);
   border: 1px solid var(--border-emerald);
@@ -6091,13 +6091,13 @@ main,
 
 .cert-doc-ph-title{
   font-size: 0.73rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text);
 }
 
 .cert-doc-ph-file{
   font-size: 0.67rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-soft);
   padding: 0.12rem 0.5rem;
   border-radius: 999px;
@@ -6117,7 +6117,7 @@ main,
 
 .cert-doc-title{
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--text);
   margin: 0;
@@ -6145,7 +6145,7 @@ main,
   padding-top: 0.6rem;
   border-top: 1px solid var(--border);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .cert-doc-file-tag{
@@ -6196,7 +6196,7 @@ main,
   padding: 0.24rem 0.66rem;
   border-radius: 999px;
   font-size: 0.71rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f3f6fa;
   background: rgba(8, 14, 22, 0.76);
   border: 1px solid rgba(212, 175, 55, 0.46);
@@ -6338,7 +6338,7 @@ main,
 
 .bento-proj-fallback-file{
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background: rgba(8, 14, 22, 0.55);
@@ -6383,7 +6383,7 @@ main,
 .bento-proj-tag{
   display: inline-block;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #34d399;
@@ -6392,7 +6392,7 @@ main,
 
 .bento-proj-title{
   font-size: 1.24rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #f8fafc;
   line-height: 1.25;
   margin: 0 0 0.4rem;
@@ -6436,7 +6436,7 @@ main,
   gap: 0.35rem;
   margin-top: 0.7rem;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.03em;
   color: #f2d472;
 }
@@ -6501,7 +6501,7 @@ main,
   padding: 0.74rem 1.15rem;
   border-radius: 999px;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
   color: var(--text-muted);
@@ -7405,7 +7405,7 @@ body.is-preloading .hub-sparkle{
 .lanyard-kicker{
   display: inline-block;
   font-size: 0.58rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #1d4f8a;
@@ -7414,7 +7414,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-big-word{
   font-size: 1.32rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1;
   color: #0f172a;
@@ -7453,7 +7453,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-photo-fallback{
   font-size: 2rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #93c5fd;
 }
 
@@ -7461,7 +7461,7 @@ body.is-preloading .hub-sparkle{
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-size: 0.56rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #1e293b;
@@ -7481,7 +7481,7 @@ body.is-preloading .hub-sparkle{
 .lanyard-name-badge{
   display: block;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #ffffff;
@@ -7496,7 +7496,7 @@ body.is-preloading .hub-sparkle{
   align-items: center;
   justify-content: space-between;
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #5b9bd0;
   letter-spacing: 0.08em;
 }
@@ -7514,7 +7514,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-back-title{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #5b9bd0;
@@ -7534,7 +7534,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-back-role{
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #e2e8f0;
   line-height: 1.35;
 }
@@ -7553,7 +7553,7 @@ body.is-preloading .hub-sparkle{
   padding: 0.28rem 0.78rem;
   border-radius: 999px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   background: var(--surface-pill);
   border: 1px solid var(--border);
@@ -7961,7 +7961,7 @@ body.is-preloading .hub-sparkle{
 
 .constellation-school{
   font-size: 1.02rem !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   color: var(--text) !important;
   margin-bottom: 0.2rem !important;
 }
@@ -8033,7 +8033,7 @@ body.is-preloading .hub-sparkle{
 
 .edu-logo-fallback{
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: #5b9bd0;
 }
@@ -8207,7 +8207,7 @@ body.is-preloading .hub-sparkle{
 
 .ref-proj-title{
   font-size: 1.24rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.3;
   color: #f8fafc;
@@ -8640,7 +8640,7 @@ body.is-preloading .hub-sparkle{
   border-radius: 0 !important;
   background: transparent !important;
   font-size: 0.71rem !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
   color: var(--text-soft) !important;
@@ -8790,7 +8790,7 @@ body.is-preloading .hub-sparkle{
 .constellation-node.is-active .constellation-school{
   grid-area: school;
   font-size: 1rem !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   margin: 0 !important;
   color: var(--text) !important;
   transition: transform 0.25s ease, color 0.25s ease !important;
@@ -8892,7 +8892,7 @@ body.is-preloading .hub-sparkle{
   padding: 0.28rem 0.78rem;
   border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -9014,7 +9014,7 @@ body.is-preloading .hub-sparkle{
 
 .edu-tl-logo-fallback{
   font-size: 0.64rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #93c5fd;
 }
 
@@ -9024,7 +9024,7 @@ body.is-preloading .hub-sparkle{
 
 .edu-tl-school{
   font-size: 1.12rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--text);
   margin: 0;
@@ -9095,7 +9095,7 @@ body.is-preloading .hub-sparkle{
 
 .exp-tl-role{
   font-size: 1.08rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.32;
   color: var(--text);
   margin: 0 0 0.2rem;
@@ -9135,7 +9135,7 @@ body.is-preloading .hub-sparkle{
 
 .exp-tl-outcome strong{
   color: var(--text);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .exp-tl-challenge{
@@ -9677,14 +9677,14 @@ body.is-preloading .hub-sparkle{
 .lanyard-kicker{
   display: block;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: #1d4f8a;
 }
 
 .lanyard-big-word{
   font-size: 23px;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: #0f172a;
   line-height: 1.1;
@@ -9720,7 +9720,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-photo-fallback{
   font-size: 40px;
-  font-weight: 800;
+  font-weight: 600;
   color: #93c5fd;
   letter-spacing: 0.06em;
 }
@@ -9731,7 +9731,7 @@ body.is-preloading .hub-sparkle{
   bottom: 8px;
   writing-mode: vertical-rl;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.78);
   pointer-events: none;
@@ -9747,7 +9747,7 @@ body.is-preloading .hub-sparkle{
 .lanyard-name-badge{
   display: block;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -9758,7 +9758,7 @@ body.is-preloading .hub-sparkle{
   display: flex;
   justify-content: space-between;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   color: #93c5fd;
 }
@@ -9775,7 +9775,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-back-title{
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.16em;
   color: #f2d472;
 }
@@ -9789,7 +9789,7 @@ body.is-preloading .hub-sparkle{
 
 .lanyard-back-role{
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
 }
 
@@ -10059,7 +10059,7 @@ body.is-preloading .hub-sparkle{
   align-items: center;
   justify-content: center;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: rgba(241, 245, 249, 0.94);
   white-space: nowrap;
@@ -10131,7 +10131,7 @@ body.is-preloading .hub-sparkle{
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #f8fafc;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10234,7 +10234,7 @@ body.is-preloading .hub-sparkle{
   border: 1px solid rgba(147, 197, 253, 0.32);
   color: #dbeafe;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.03em;
   white-space: nowrap;
   overflow: hidden;
@@ -10257,7 +10257,7 @@ body.is-preloading .hub-sparkle{
 .rb-folder-title{
   margin: 6px 0 4px;
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   color: #f8fafc;
   display: -webkit-box;
@@ -10286,7 +10286,7 @@ line-clamp: 2;
 
 .rb-folder-cta{
   color: #93c5fd;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -10476,7 +10476,7 @@ line-clamp: 2;
 
 .sc-stat-num{
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--sc-num-color);
@@ -10937,14 +10937,14 @@ footer{
 }
 
 .boot-tag{
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   color: #347dbb;
 }
 
 .boot-status{
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: sans-serif;
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   color: #e2e8f0;
@@ -11220,7 +11220,7 @@ textarea.is-ai-polishing{
    TIPOGRAFI: METALIK DINGIN + TIGHT TRACKING
    ========================================================================= */
 :root{
-  --font-mono-lab: 'Poppins', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono-lab: 'Plus Jakarta Sans', sans-serif;
 }
 
 /* Kerapatan huruf (tight tracking) pada judul besar */
@@ -11305,7 +11305,7 @@ textarea.is-ai-polishing{
 }
 
 .ai-case-sys-code{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -11327,7 +11327,7 @@ textarea.is-ai-polishing{
   border-radius: 999px;
   background: rgba(5, 11, 24, 0.85);
   border: 1px solid rgba(52, 125, 187, 0.28);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -11362,7 +11362,7 @@ textarea.is-ai-polishing{
 .ai-case-title{
   margin: 0;
   font-size: clamp(1.38rem, 2.5vw, 1.88rem);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
   background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
@@ -11431,7 +11431,7 @@ textarea.is-ai-polishing{
   border-radius: 999px;
   background: rgba(4, 9, 20, 0.78);
   border: 1px solid rgba(52, 125, 187, 0.3);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.7rem;
   font-weight: 600;
   color: #e0f2fe;
@@ -11503,9 +11503,9 @@ textarea.is-ai-polishing{
 }
 
 .ai-case-note-kicker{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.69rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   color: #cbb18b;
 }
@@ -11513,7 +11513,7 @@ textarea.is-ai-polishing{
 .ai-case-file-pill{
   padding: 3px 9px;
   border-radius: 7px;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.68rem;
   font-weight: 600;
   text-decoration: none;
@@ -11532,7 +11532,7 @@ textarea.is-ai-polishing{
   border: 1px solid rgba(148, 163, 184, 0.2);
   background: rgba(15, 23, 42, 0.72);
   color: #94a3b8;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -11617,7 +11617,7 @@ textarea.is-ai-polishing{
   border-radius: 999px;
   background: rgba(14, 116, 144, 0.24);
   border: 1px solid rgba(52, 125, 187, 0.38);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -11636,7 +11636,7 @@ textarea.is-ai-polishing{
   border-radius: 999px;
   background: rgba(4, 9, 20, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.22);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.68rem;
   font-weight: 600;
   color: #94a3b8;
@@ -11727,9 +11727,9 @@ textarea.is-ai-polishing{
 }
 
 .ai-archive-thumb-ph{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #64748b;
 }
 
@@ -11740,9 +11740,9 @@ textarea.is-ai-polishing{
   padding: 1px 5px;
   border-radius: 5px;
   background: rgba(3, 7, 18, 0.82);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #e0f2fe;
 }
 
@@ -11769,7 +11769,7 @@ textarea.is-ai-polishing{
 
 /* 1. Tipografi Intro About Me */
 #about #about-greet{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -11817,7 +11817,7 @@ textarea.is-ai-polishing{
   border-radius: 999px;
   background: rgba(6, 13, 27, 0.78) !important;
   border: 1px solid rgba(52, 125, 187, 0.22) !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.7rem !important;
   letter-spacing: 0.04em;
   color: #94a3b8 !important;
@@ -11830,7 +11830,7 @@ textarea.is-ai-polishing{
   border-radius: 8px;
   background: rgba(4, 9, 20, 0.86) !important;
   border: 1px solid rgba(52, 125, 187, 0.26) !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.7rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em;
@@ -11906,7 +11906,7 @@ textarea.is-ai-polishing{
 }
 
 #about .edu-tl-logo-fallback{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   color: #347dbb !important;
 }
 
@@ -11979,7 +11979,7 @@ textarea.is-ai-polishing{
 }
 
 #about #glare-stats-grid .sc-stat-num{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   letter-spacing: -0.04em;
   background: linear-gradient(180deg, #ffffff 0%, #7dd3fc 100%) !important;
   -webkit-background-clip: text !important;
@@ -12000,7 +12000,7 @@ textarea.is-ai-polishing{
   background: rgba(4, 9, 20, 0.85) !important;
   border: 1px solid rgba(52, 125, 187, 0.24) !important;
   color: #7dd3fc !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
 }
 
 #about #glare-stats-grid .sc-stat-cta{
@@ -12066,7 +12066,7 @@ textarea.is-ai-polishing{
   width: 100%;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -12094,7 +12094,7 @@ textarea.is-ai-polishing{
 #cert-lightbox .cert-lightbox-caption{
   margin: 0 0 6px !important;
   font-size: clamp(1.1rem, 2vw, 1.38rem) !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: -0.025em;
   background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
   -webkit-background-clip: text;
@@ -12109,7 +12109,7 @@ textarea.is-ai-polishing{
   border-radius: 999px;
   background: rgba(4, 9, 20, 0.88);
   border: 1px solid rgba(52, 125, 187, 0.28);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.7rem !important;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -12184,7 +12184,7 @@ textarea.is-ai-polishing{
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono-lab, sans-serif);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -12207,14 +12207,14 @@ textarea.is-ai-polishing{
   background: rgba(4, 9, 20, 0.88) !important;
   border: 1px solid rgba(52, 125, 187, 0.28) !important;
   color: #7dd3fc !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
 }
 
 #project-modal .travel-filter-btn{
   background: rgba(4, 9, 20, 0.86) !important;
   border: 1px solid rgba(148, 163, 184, 0.22) !important;
   color: #94a3b8 !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.72rem !important;
   letter-spacing: 0.04em;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
@@ -12256,7 +12256,7 @@ textarea.is-ai-polishing{
 }
 
 #project-modal .travel-modal-date{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.7rem !important;
   color: #7dd3fc !important;
 }
@@ -12295,7 +12295,7 @@ textarea.is-ai-polishing{
   background: rgba(4, 9, 20, 0.86) !important;
   border: 1px solid rgba(148, 163, 184, 0.22) !important;
   color: #cbd5e1 !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.7rem !important;
 }
 
@@ -12341,7 +12341,7 @@ textarea.is-ai-polishing{
 }
 
 #portfolio .tech-stack-heading{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.12em;
@@ -12385,7 +12385,7 @@ textarea.is-ai-polishing{
 }
 
 #portfolio .tech-tile span{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.76rem !important;
   color: #e2e8f0 !important;
 }
@@ -12420,7 +12420,7 @@ textarea.is-ai-polishing{
   background: rgba(4, 9, 20, 0.92) !important;
   border: 1px solid rgba(52, 125, 187, 0.3) !important;
   color: #347dbb !important;
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65) !important;
   transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
 }
@@ -12433,12 +12433,12 @@ textarea.is-ai-polishing{
 
 #contact #find-me-cards .findme-card-title{
   color: #f8fafc !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   letter-spacing: -0.015em;
 }
 
 #contact #find-me-cards .findme-card-sub{
-  font-family: var(--font-mono-lab, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+  font-family: var(--font-mono-lab, sans-serif) !important;
   font-size: 0.72rem !important;
   color: #94a3b8 !important;
   transition: color 0.2s ease;
@@ -12506,7 +12506,7 @@ textarea.is-ai-polishing{
 }
 html{scroll-padding-top:110px}
 body{
-  font-family:'Poppins',sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   background:
     radial-gradient(ellipse 62% 34% at 78% 4%,rgba(23,100,165,.19),transparent 70%),
     radial-gradient(ellipse 48% 28% at 8% 43%,rgba(14,48,83,.16),transparent 72%),
@@ -12541,15 +12541,15 @@ body::before{
 .hero-display{font-size:clamp(3.3rem,7.2vw,7rem);max-width:820px}
 .hero-display-accent{display:block;color:var(--gold-bright);font-weight:400}
 .hero-display-main{display:block;color:var(--text)}
-.hero-typewriter-row{margin-top:2rem;color:#6fa9d5;font:600 .75rem 'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.hero-typewriter-row{margin-top:2rem;color:#6fa9d5;font:600 .75rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .hero-desc{max-width:540px;color:var(--text-muted);font-size:clamp(.98rem,1.4vw,1.1rem);margin-top:1rem}
-.btn{border-radius:2px;padding:.9rem 1.35rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.btn{border-radius:2px;padding:.9rem 1.35rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
 .btn-primary{background:var(--gold);color:#11151a;box-shadow:none}
 .btn-primary:hover{background:var(--gold-bright);transform:translateY(-2px)}
 .btn-glass{border:1px solid var(--border);background:rgba(255,255,255,.025)}
 .widget-card{min-height:480px;border:1px solid rgba(255,255,255,.1);border-radius:4px;background:radial-gradient(ellipse at 50% 38%,rgba(23,100,165,.28),transparent 58%),linear-gradient(145deg,rgba(18,35,54,.7),rgba(5,8,12,.96));box-shadow:0 30px 90px rgba(0,0,0,.32)}
 .hero-findme{margin-top:3.5rem}
-.findme-label,.eyebrow,.about-greet{font:600 .65rem 'Poppins',sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.findme-label,.eyebrow,.about-greet{font:600 .65rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
 .about-stage{display:grid;grid-template-columns:.8fr 1fr .9fr;align-items:center;gap:clamp(1.5rem,4vw,4rem);padding:2rem 0 5rem}
 .about-name{font-size:clamp(2rem,4vw,3.5rem);line-height:1.04;letter-spacing:-.065em;font-weight:500}
 .about-role-note,.about-bio{color:var(--text-muted)}
@@ -12625,7 +12625,7 @@ body::before{
 html,body{background:#030303!important}
 body{
   position:relative;isolation:isolate;color:#f5f4f1;
-  font-family:'Poppins',sans-serif!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
   font-weight:300;letter-spacing:.005em;
   background:#030303!important;
 }
@@ -12648,7 +12648,7 @@ body::after{
 .container{width:min(1120px,100% - 4rem)!important}
 .section{position:relative;padding:clamp(6rem,11vw,10rem) 0!important}
 .section-big-title,.hero-display,.about-name{
-  font-family:'Poppins',sans-serif!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
   font-weight:300!important;letter-spacing:-.045em!important;
 }
 .section-big-title{font-size:clamp(2.8rem,6vw,5rem)!important;text-transform:uppercase}
@@ -12658,7 +12658,7 @@ body::after{
 .floating-header{top:22px!important}
 .floating-nav-shell{background:rgba(0,0,0,.52)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:2px!important;box-shadow:none!important;backdrop-filter:blur(16px)}
 .floating-nav{gap:clamp(1rem,3vw,2.6rem)!important}
-.nav-item{font:400 .82rem 'Poppins',sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#dedbd6!important}
+.nav-item{font:400 .82rem 'Plus Jakarta Sans',sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase;color:#dedbd6!important}
 .nav-item.active,.nav-item:hover{color:var(--gold-bright)!important}
 .control-pill{background:rgba(0,0,0,.55)!important;border-radius:2px!important}
 .hero-section{min-height:100svh!important;padding-top:8.5rem!important;padding-bottom:6rem!important}
@@ -12666,16 +12666,16 @@ body::after{
 .hero-display{font-size:clamp(4rem,9.5vw,8.5rem)!important;line-height:.88!important;max-width:740px!important}
 .hero-display-accent{color:#f4f2ef!important;font-weight:300!important}
 .hero-display-main{color:#f4f2ef!important;font-weight:300!important}
-.hero-typewriter-row{font:400 .78rem 'DM Mono',monospace!important;color:#cbb18b!important;letter-spacing:.1em!important}
+.hero-typewriter-row{font:400 .78rem 'Plus Jakarta Sans',sans-serif!important;color:#cbb18b!important;letter-spacing:.1em!important}
 .hero-desc{font-size:clamp(1.05rem,1.5vw,1.25rem)!important;line-height:1.5!important;max-width:490px}
 .widget-card{min-height:470px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:
   radial-gradient(ellipse at 38% 48%,rgba(26,94,157,.42),transparent 58%),
   radial-gradient(ellipse at 74% 30%,rgba(150,94,43,.34),transparent 42%),
   linear-gradient(145deg,rgba(4,5,7,.2),rgba(0,0,0,.7))!important}
-.btn{border-radius:1px!important;font:500 .82rem 'Poppins',sans-serif!important;letter-spacing:.1em!important;padding:1rem 1.4rem!important}
+.btn{border-radius:1px!important;font:500 .82rem 'Plus Jakarta Sans',sans-serif!important;letter-spacing:.1em!important;padding:1rem 1.4rem!important}
 .btn-primary{background:var(--gold)!important;color:#090909!important;box-shadow:none!important}
 .btn-glass{border:1px solid rgba(255,255,255,.35)!important;background:rgba(0,0,0,.18)!important;color:#f5f4f1!important}
-.findme-label,.eyebrow,.about-greet{font:500 .72rem 'DM Mono',monospace!important;letter-spacing:.12em!important;color:var(--gold)!important}
+.findme-label,.eyebrow,.about-greet{font:500 .72rem 'Plus Jakarta Sans',sans-serif!important;letter-spacing:.12em!important;color:var(--gold)!important}
 .about-stage{grid-template-columns:.8fr 1.05fr .9fr!important;gap:clamp(1.5rem,4vw,4rem)!important;padding:2rem 0 6rem!important}
 .about-name{font-size:clamp(2.6rem,4.6vw,4.5rem)!important;line-height:.94!important}
 .photo-reveal-stage{min-height:510px!important;border-radius:0!important;background:
@@ -12687,12 +12687,12 @@ body::after{
 .exp-scroll-list,.edu-stack{border-top:1px solid var(--border)!important}
 .exp-scroll-list>*,.edu-stack>*{border-bottom:1px solid var(--border)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .glare-stats-grid>*{border:1px solid var(--border)!important;border-radius:1px!important;background:rgba(5,6,8,.58)!important;box-shadow:none!important}
-.portfolio-tabs-bar button,.portfolio-tabs-bar [role="tab"]{border-radius:1px!important;font-family:'Poppins',sans-serif!important;letter-spacing:.06em}
+.portfolio-tabs-bar button,.portfolio-tabs-bar [role="tab"]{border-radius:1px!important;font-family:'Plus Jakarta Sans',sans-serif!important;letter-spacing:.06em}
 .portfolio-stage{border-top:1px solid var(--border)!important}
 .portfolio-stage img,.comments-list img,.upload-preview img{filter:grayscale(.92) contrast(1.05)!important}
 .portfolio-stage img:hover{filter:grayscale(.15)!important}
 .glass-panel{border:1px solid var(--border)!important;border-radius:1px!important;background:rgba(5,6,8,.78)!important;box-shadow:none!important;backdrop-filter:blur(12px)}
-.panel-title-accent{font:300 2rem 'Poppins',sans-serif!important;text-transform:uppercase}
+.panel-title-accent{font:300 2rem 'Plus Jakarta Sans',sans-serif!important;text-transform:uppercase}
 .input-group input,.input-group textarea{border-radius:1px!important;background:rgba(255,255,255,.035)!important}
 .site-footer{border-top:1px solid var(--border)!important;background:transparent!important}
 .modal-panel{border-radius:1px!important;background:#070809!important}
@@ -12718,7 +12718,7 @@ body::after{
 
 /* ==========================================================================
    TEMA GRADASI BIRU–AMBER (mengikuti template presentasi referensi)
-   Latar hitam pekat, blob gradasi biru→oranye + noise, Poppins Light,
+   Latar hitam pekat, blob gradasi biru→oranye + noise, Plus Jakarta Sans Light,
    judul kapital dengan garis krem, gambar memudar ke hitam. Hanya dark mode.
    ========================================================================== */
 :root,[data-theme="dark"]{
@@ -12730,7 +12730,7 @@ body::after{
   --text:#fff;--text-muted:#b9b9bd;--text-soft:#7d7f86;
 }
 html,body{background:#000!important;overflow-x:clip}
-body{font-family:'Poppins',sans-serif!important;font-weight:300!important;letter-spacing:0!important}
+body{font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:300!important;letter-spacing:0!important}
 /* matikan sisa elemen bertema AI */
 
 /* Latar DIAM: satu lapisan gradasi fixed, hanya konten yang bergerak saat scroll */
@@ -12748,9 +12748,9 @@ body::before{
 body::after{position:fixed!important;inset:0;z-index:-1;pointer-events:none}
 main{position:relative}
 .section,.hero-section,.contact-section,.site-footer{position:relative;background:transparent!important}
-/* tipografi: Poppins Light, kapital, garis krem */
+/* tipografi: Plus Jakarta Sans Light, kapital, garis krem */
 .section-big-title,.hero-display,.about-name,.panel-title-accent{
-  font-family:'Poppins',sans-serif!important;font-weight:200!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:300!important;
   letter-spacing:-.02em!important;line-height:1.08!important;text-transform:uppercase;
 }
 .hero-display{font-size:clamp(2.7rem,6vw,5.3rem)!important}
@@ -12758,7 +12758,7 @@ main{position:relative}
 .about-name{font-size:clamp(1.7rem,3.2vw,2.7rem)!important}
 .hero-display-accent{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--cream)!important}
 .section-center-head::after,.about-col-left::after{width:46px!important;height:2px!important;background:var(--cream)!important}
-.nav-item,.btn,.findme-label,.eyebrow,.about-greet,.hero-typewriter-row{font-family:'Poppins',sans-serif!important;font-weight:300!important}
+.nav-item,.btn,.findme-label,.eyebrow,.about-greet,.hero-typewriter-row{font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:300!important}
 .btn{font-size:.68rem!important;letter-spacing:.14em!important}
 .btn-primary{background:var(--cream)!important;color:#0a0a0a!important}
 .btn-glass{border:1px solid rgba(255,255,255,.35)!important;background:transparent!important}
@@ -12795,10 +12795,10 @@ main{position:relative}
     #000!important;
 }
 .gx-boot-shell{display:flex;flex-direction:column;align-items:center;gap:18px}
-.gx-boot-name{font:200 clamp(2.4rem,7vw,4.6rem) 'Poppins',sans-serif;letter-spacing:.2em;color:#fff;padding-left:.2em}
+.gx-boot-name{font:300 clamp(2.4rem,7vw,4.6rem) 'Plus Jakarta Sans',sans-serif;letter-spacing:.2em;color:#fff;padding-left:.2em}
 .gx-boot-line{width:min(260px,60vw);height:1px;background:rgba(255,255,255,.2);overflow:hidden}
 .gx-boot-progress{display:block;height:100%;width:0;background:var(--cream);transition:width .5s ease}
-.gx-boot-status{font:300 .7rem 'Poppins',sans-serif;letter-spacing:.32em;color:var(--text-muted)}
+.gx-boot-status{font:300 .7rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.32em;color:var(--text-muted)}
 #scroll-progress{background:linear-gradient(90deg,#12335f,#d2b896)!important}
 ::selection{background:rgba(210,184,150,.35);color:#fff}
 @media(max-width:680px){body::before{inset:-35%;filter:blur(34px)}}
@@ -12831,7 +12831,7 @@ main{position:relative}
   border: 0;
   background: transparent;
   color: var(--fs-color);
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -13127,7 +13127,7 @@ main{position:relative}
   display: block;
   width: 100%;
   border-radius: 999px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -13230,7 +13230,7 @@ main{position:relative}
   background: transparent !important;
   box-shadow: none !important;
   color: var(--gn-muted) !important;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-size: 0.85rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.04em !important;
@@ -13378,7 +13378,7 @@ main{position:relative}
   border: 0 !important;
   box-shadow: none !important;
   color: var(--pn-text) !important;
-  font-family: 'Poppins', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
   font-size: var(--pn-font) !important;
   font-weight: 400 !important;
   letter-spacing: 0.08em !important;
@@ -13651,8 +13651,8 @@ main{position:relative}
 }
 
 .curtain-name {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 200;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
   font-size: clamp(2.1rem, 6vw, 4.2rem);
   letter-spacing: 0.26em;
   padding-left: 0.26em;
@@ -13680,7 +13680,7 @@ main{position:relative}
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 300;
   font-size: 0.76rem;
   letter-spacing: 0.24em;
@@ -13772,7 +13772,7 @@ main{position:relative}
 }
 
 .alpine-eyebrow {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 300;
   font-size: 0.72rem;
   letter-spacing: 0.34em;
@@ -13823,7 +13823,7 @@ main{position:relative}
 .alpine-enter-text {
   position: relative;
   z-index: 2;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 300;
   font-size: clamp(1rem, 2.2vw, 1.28rem);
   letter-spacing: 0.42em;
@@ -13843,7 +13843,7 @@ main{position:relative}
 }
 
 .alpine-hint {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 300;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -13886,8 +13886,8 @@ main{position:relative}
 }
 
 .alpine-title {
-  font-family: 'Poppins', sans-serif;
-  font-weight: 200;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
   font-size: clamp(2.6rem, 8vw, 5.4rem);
   letter-spacing: 0.26em;
   padding-left: 0.26em;
@@ -13912,7 +13912,7 @@ main{position:relative}
 }
 
 .alpine-subtitle {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 300;
   font-size: clamp(0.7rem, 1.5vw, 0.88rem);
   letter-spacing: 0.3em;
@@ -14071,3 +14071,32 @@ body .fold-text .fold-text-slat[data-fold-slat='b'] {
 .fold-text-slat[data-fold-text]::after {
   -webkit-text-fill-color: #000 !important;
 }
+
+
+/* =========================================================================
+   TIPOGRAFI TERPADU
+   - Judul besar : Playfair Display (serif, berwibawa)
+   - Semua teks lain : Plus Jakarta Sans (ketebalan 300 / 400 / 500 / 600)
+   ========================================================================= */
+:root {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+strong, b { font-weight: 600; }
+
+.hero-display,
+.section-big-title,
+.about-name,
+.panel-title-accent,
+.subsec-heading,
+.modal-title {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.12 !important;
+}
+#hero .hero-display { line-height: 1.04 !important; }
+.section-big-title { font-size: clamp(2.4rem, 5vw, 4.2rem) !important; }
+.subsec-heading { font-size: clamp(1.25rem, 2vw, 1.6rem) !important; }
+.panel-title-accent { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; }

@@ -1637,11 +1637,11 @@
             const headCenterX = 588;
             ctx.textAlign = 'center';
             ctx.fillStyle = '#cbb18b';
-            ctx.font = '700 29px Inter, system-ui, sans-serif';
+            ctx.font = '600 29px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('HIMA HKI  •  STDIIS', headCenterX, 232);
 
             ctx.fillStyle = '#f8fafc';
-            ctx.font = '900 76px Inter, system-ui, sans-serif';
+            ctx.font = '600 76px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('PORTFOLIO', headCenterX, 312);
 
             // 5. Kotak foto tengah dengan bingkai HUD Cyan
@@ -1679,7 +1679,7 @@
               ctx.stroke();
 
               ctx.fillStyle = '#7dd3fc';
-              ctx.font = '800 156px Inter, system-ui, sans-serif';
+              ctx.font = '600 156px "Plus Jakarta Sans", system-ui, sans-serif';
               ctx.textBaseline = 'middle';
               ctx.fillText('BN', boxX + boxW / 2, boxY + boxH / 2 + 8);
               ctx.textBaseline = 'alphabetic';
@@ -1698,7 +1698,7 @@
             ctx.rotate(Math.PI / 2);
             ctx.textAlign = 'center';
             ctx.fillStyle = '#7dd3fc';
-            ctx.font = '700 28px Inter, system-ui, sans-serif';
+            ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('HUKUM KELUARGA ISLAM', 0, 10);
             ctx.restore();
 
@@ -1721,16 +1721,16 @@
 
             ctx.textAlign = 'left';
             ctx.fillStyle = '#f8fafc';
-            ctx.font = '800 40px Inter, system-ui, sans-serif';
+            ctx.font = '600 40px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('BHEKTI NUGROHO S.', footX + 46, footY + 80);
 
             ctx.fillStyle = '#cbb18b';
-            ctx.font = '700 29px Inter, system-ui, sans-serif';
+            ctx.font = '600 29px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('LEADER & BUILDER', footX + 46, footY + 144);
 
             ctx.textAlign = 'right';
             ctx.fillStyle = '#5b9bd0';
-            ctx.font = '700 30px ui-monospace, SFMono-Regular, Menlo, monospace';
+            ctx.font = '600 30px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('2026', footX + footW - 40, footY + 144);
           }
 
@@ -1776,7 +1776,7 @@
 
             ctx.textAlign = 'center';
             ctx.fillStyle = '#cbb18b';
-            ctx.font = '800 38px Inter, system-ui, sans-serif';
+            ctx.font = '600 38px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('CONNECT WITH ME', w / 2, 285);
 
             const qrSize = 460;
@@ -1818,15 +1818,15 @@
             });
 
             ctx.fillStyle = '#f8fafc';
-            ctx.font = '700 40px Inter, system-ui, sans-serif';
+            ctx.font = '600 40px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('Kepala Dept. PSDM • HIMA HKI', w / 2, 965);
 
             ctx.fillStyle = '#94a3b8';
-            ctx.font = '500 34px Inter, system-ui, sans-serif';
+            ctx.font = '500 34px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText("STDI Imam Syafi'i Jember", w / 2, 1030);
 
             ctx.fillStyle = '#cbb18b';
-            ctx.font = '700 29px Inter, system-ui, sans-serif';
+            ctx.font = '600 29px "Plus Jakarta Sans", system-ui, sans-serif';
             ctx.fillText('LEADER & BUILDER • 2026', w / 2, h - 165);
           }
 
@@ -2506,7 +2506,13 @@
             loadImg(LANYARD_OPTIONS.frontImage),
             loadImg(LANYARD_OPTIONS.backImage),
             loadImg(LANYARD_OPTIONS.strapImage),
-            loadImg(portraitSrc)
+            loadImg(portraitSrc),
+            (document.fonts && document.fonts.load)
+              ? Promise.all([
+                  document.fonts.load('600 32px "Plus Jakarta Sans"'),
+                  document.fonts.load('500 32px "Plus Jakarta Sans"')
+                ]).catch(function () { return null; })
+              : null
           ]).then(function (res) {
             images.front = res[0];
             images.back = res[1];
