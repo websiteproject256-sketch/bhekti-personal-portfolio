@@ -7206,14 +7206,6 @@ void main() {
     preloader.innerHTML =
       '<canvas class="alpine-canvas" id="alpine-intro-canvas" aria-hidden="true"></canvas>' +
       '<div class="alpine-vignette" aria-hidden="true"></div>' +
-      '<div class="alpine-gate" id="alpine-gate">' +
-        '<span class="alpine-eyebrow">PORTOFOLIO • 2026</span>' +
-        '<button type="button" class="alpine-enter-btn" id="alpine-enter-btn" aria-label="Masuk ke portofolio">' +
-          '<span class="alpine-enter-glow" aria-hidden="true"></span>' +
-          '<span class="alpine-enter-text">ENTER</span>' +
-        '</button>' +
-        '<span class="alpine-hint">Klik ENTER untuk masuk</span>' +
-      '</div>' +
       '<div class="alpine-title-stage" id="alpine-title-stage" aria-hidden="true">' +
         '<div class="alpine-title">BHEKTI</div>' +
         '<div class="alpine-rule"></div>' +
@@ -7221,7 +7213,6 @@ void main() {
       '</div>';
 
     const canvas = document.getElementById('alpine-intro-canvas');
-    const enterBtn = document.getElementById('alpine-enter-btn');
     if (!canvas || !canvas.getContext) {
       preloader.style.display = 'none';
       document.body.classList.remove('is-preloading');
@@ -7392,7 +7383,7 @@ void main() {
 
       let easedFly = 0;
       if (stage === 'flying' || stage === 'title' || stage === 'done') {
-        const flyDur = reduce ? 250 : 2100;
+        const flyDur = reduce ? 250 : 2800;
         flyProgress = Math.min(1, (now - flyStart) / flyDur);
         easedFly = easeInOutCubic(flyProgress);
       }
@@ -7533,7 +7524,7 @@ void main() {
         ctx.restore();
       }
 
-      // 4. Partikel bercahaya (melayang saat diam -> melesat ke bawah saat terbang)
+      // 4. Partikel bercahaya (melayang saat awal -> melesat ke bawah saat terbang)
       const speedMult = 1 + warpSpeed * 18;
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
@@ -7581,11 +7572,10 @@ void main() {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMouseMove);
-      document.removeEventListener('keydown', onKeyDown);
     }
 
     function launchIntro() {
-      if (stage !== 'idle') return;
+      if (stage !== 'idle' || disposed) return;
       stage = 'flying';
       flyStart = performance.now();
       preloader.classList.add('is-flying');
@@ -7600,7 +7590,7 @@ void main() {
             cleanup();
             preloader.style.display = 'none';
           }, 500);
-        }, 650);
+        }, 700);
         return;
       }
 
@@ -7609,7 +7599,7 @@ void main() {
         if (disposed) return;
         stage = 'title';
         preloader.classList.add('is-title');
-      }, 1550);
+      }, 2150);
 
       // Masuk mulus ke halaman utama & jatuhkan kartu Lanyard 3D
       setTimeout(function () {
@@ -7621,27 +7611,19 @@ void main() {
           cleanup();
           preloader.style.display = 'none';
         }, 850);
-      }, 3350);
+      }, 4250);
     }
 
-    function onKeyDown(e) {
-      if (stage === 'idle' && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault();
-        launchIntro();
-      }
-    }
-
-    if (enterBtn) {
-      enterBtn.addEventListener('click', launchIntro);
-    }
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onMouseMove, { passive: true });
-    document.addEventListener('keydown', onKeyDown);
 
     resize();
     rafId = requestAnimationFrame(renderFrame);
+
+    // Tampilkan pemandangan malam sebentar, lalu otomatis terbang ke langit
+    setTimeout(launchIntro, reduce ? 150 : 850);
   }
-  function bootAiTheme() {
+   function bootAiTheme() {
     enforceDarkOnly();
     initAiBootPreloader();
     setTimeout(hideLegacyStarfield, 350);
