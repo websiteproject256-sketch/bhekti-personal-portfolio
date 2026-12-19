@@ -12737,10 +12737,12 @@ body{font-family:'Poppins',sans-serif!important;font-weight:300!important;letter
 body::before{
   content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;opacity:1;
   background:
+    radial-gradient(ellipse 13% 10% at 9% 87%,rgba(158,100,50,.4),transparent 78%),
     radial-gradient(ellipse 24% 15% at 22% 74%,rgba(17,86,158,.85),transparent 78%),
     radial-gradient(ellipse 28% 17% at 42% 54%,rgba(52,100,152,.7),transparent 78%),
-    radial-gradient(ellipse 22% 16% at 64% 36%,rgba(24,82,142,.78),transparent 80%),
-    radial-gradient(ellipse 15% 15% at 78% 32%,rgba(190,124,58,.72),transparent 78%);
+    radial-gradient(ellipse 15% 13% at 55% 45%,rgba(150,106,66,.5),transparent 78%),
+    radial-gradient(ellipse 20% 15% at 64% 36%,rgba(24,82,142,.72),transparent 80%),
+    radial-gradient(ellipse 23% 21% at 79% 31%,rgba(206,136,62,.88),transparent 78%);
   filter:blur(46px);transform:rotate(-22deg) scale(1.1);will-change:transform;
 }
 body::after{position:fixed!important;inset:0;z-index:-1;pointer-events:none}
@@ -12788,7 +12790,8 @@ main{position:relative}
 #preloader.boot-preloader{
   background:
     radial-gradient(ellipse 34% 22% at 28% 74%,rgba(17,86,158,.75),transparent 75%),
-    radial-gradient(ellipse 22% 18% at 74% 32%,rgba(176,116,56,.6),transparent 75%),
+    radial-gradient(ellipse 32% 26% at 74% 32%,rgba(200,132,60,.78),transparent 75%),
+    radial-gradient(ellipse 18% 14% at 52% 52%,rgba(150,106,66,.4),transparent 75%),
     #000!important;
 }
 .gx-boot-shell{display:flex;flex-direction:column;align-items:center;gap:18px}
