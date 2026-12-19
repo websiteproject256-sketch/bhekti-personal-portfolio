@@ -13578,3 +13578,11 @@ main{position:relative}
   pointer-events: none;
   z-index: 1;
 }
+
+#reveal-layer-back {
+  filter: none !important;
+}
+
+#reveal-layer-back img {
+  image-rendering: pixelated;
+}
