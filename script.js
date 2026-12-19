@@ -576,15 +576,15 @@
         '<svg viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">' +
           '<defs>' +
             '<linearGradient id="navWaveFill" x1="0%" y1="0%" x2="0%" y2="100%">' +
-              '<stop offset="0%" stop-color="#60a5fa" stop-opacity="0.48"/>' +
-              '<stop offset="100%" stop-color="#2563eb" stop-opacity="0.06"/>' +
+              '<stop offset="0%" stop-color="#5b9bd0" stop-opacity="0.48"/>' +
+              '<stop offset="100%" stop-color="#1d4f8a" stop-opacity="0.06"/>' +
             '</linearGradient>' +
             '<linearGradient id="navWaveStroke" x1="0%" y1="0%" x2="100%" y2="0%">' +
-              '<stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>' +
-              '<stop offset="44%" stop-color="#60a5fa" stop-opacity="0.75"/>' +
+              '<stop offset="0%" stop-color="#347dbb" stop-opacity="0.35"/>' +
+              '<stop offset="44%" stop-color="#5b9bd0" stop-opacity="0.75"/>' +
               '<stop offset="50%" stop-color="#93c5fd" stop-opacity="1"/>' +
-              '<stop offset="56%" stop-color="#60a5fa" stop-opacity="0.75"/>' +
-              '<stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35"/>' +
+              '<stop offset="56%" stop-color="#5b9bd0" stop-opacity="0.75"/>' +
+              '<stop offset="100%" stop-color="#347dbb" stop-opacity="0.35"/>' +
             '</linearGradient>' +
           '</defs>' +
           '<path d="M 538 47 C 566 47, 572 6, 600 6 C 628 6, 634 47, 662 47 Z" fill="url(#navWaveFill)"/>' +
@@ -1377,7 +1377,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             // 2. Garis sirkuit cyan tipis & titik node (PCB Neural Traces)
             function drawTrace(pts, alpha, hasNode) {
               ctx.save();
-              ctx.strokeStyle = 'rgba(34, 211, 238, ' + alpha + ')';
+              ctx.strokeStyle = 'rgba(203, 177, 139, ' + alpha + ')';
               ctx.lineWidth = 2.4;
               ctx.lineCap = 'round';
               ctx.lineJoin = 'round';
@@ -1390,7 +1390,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
 
               if (hasNode) {
                 const lastPt = pts[pts.length - 1];
-                ctx.fillStyle = 'rgba(34, 211, 238, ' + Math.min(0.95, alpha + 0.35) + ')';
+                ctx.fillStyle = 'rgba(203, 177, 139, ' + Math.min(0.95, alpha + 0.35) + ')';
                 ctx.beginPath();
                 ctx.arc(lastPt[0], lastPt[1], 5.5, 0, Math.PI * 2);
                 ctx.fill();
@@ -1415,7 +1415,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
 
             // Bingkai garis cyber tipis di tepi dalam kartu
             roundRect2d(ctx, 26, 26, w - 52, h - 52, 42);
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+            ctx.strokeStyle = 'rgba(52, 125, 187, 0.24)';
             ctx.lineWidth = 2;
             ctx.stroke();
 
@@ -1457,7 +1457,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
 
             // Gelombang sinyal RFID (cyan lembut) di sebelah chip
             ctx.save();
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.62)';
+            ctx.strokeStyle = 'rgba(203, 177, 139, 0.62)';
             ctx.lineWidth = 2.6;
             ctx.lineCap = 'round';
             for (let wv = 1; wv <= 3; wv++) {
@@ -1470,7 +1470,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             // 4. Header teks (HIMA HKI • STDIIS & PORTFOLIO)
             const headCenterX = 588;
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#22d3ee';
+            ctx.fillStyle = '#cbb18b';
             ctx.font = '700 29px Inter, system-ui, sans-serif';
             ctx.fillText('HIMA HKI  •  STDIIS', headCenterX, 232);
 
@@ -1506,7 +1506,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             }
             if (!drewPhoto) {
               // Lingkaran radar neural di belakang inisial BN
-              ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
+              ctx.strokeStyle = 'rgba(203, 177, 139, 0.22)';
               ctx.lineWidth = 3;
               ctx.beginPath();
               ctx.arc(boxX + boxW / 2, boxY + boxH / 2, 185, 0, Math.PI * 2);
@@ -1522,7 +1522,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
 
             // Garis tepi kotak foto cyan
             roundRect2d(ctx, boxX, boxY, boxW, boxH, 34);
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.42)';
+            ctx.strokeStyle = 'rgba(203, 177, 139, 0.42)';
             ctx.lineWidth = 3;
             ctx.stroke();
 
@@ -1544,13 +1544,13 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             roundRect2d(ctx, footX, footY, footW, footH, 30);
             ctx.fillStyle = '#050a16';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.34)';
+            ctx.strokeStyle = 'rgba(203, 177, 139, 0.34)';
             ctx.lineWidth = 2.5;
             ctx.stroke();
 
             // Garis aksen cyan menyala di sisi kiri panel bawah
             roundRect2d(ctx, footX + 20, footY + 34, 6, footH - 68, 4);
-            ctx.fillStyle = '#22d3ee';
+            ctx.fillStyle = '#cbb18b';
             ctx.fill();
 
             ctx.textAlign = 'left';
@@ -1558,12 +1558,12 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             ctx.font = '800 40px Inter, system-ui, sans-serif';
             ctx.fillText('BHEKTI NUGROHO S.', footX + 46, footY + 80);
 
-            ctx.fillStyle = '#22d3ee';
+            ctx.fillStyle = '#cbb18b';
             ctx.font = '700 29px Inter, system-ui, sans-serif';
             ctx.fillText('AI & SYSTEM BUILDER', footX + 46, footY + 144);
 
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#60a5fa';
+            ctx.fillStyle = '#5b9bd0';
             ctx.font = '700 30px ui-monospace, SFMono-Regular, Menlo, monospace';
             ctx.fillText('2026', footX + footW - 40, footY + 144);
           }
@@ -1593,11 +1593,11 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
 
             // Bingkai & garis sirkuit cyan halus
             roundRect2d(ctx, 26, 26, w - 52, h - 52, 42);
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
+            ctx.strokeStyle = 'rgba(203, 177, 139, 0.25)';
             ctx.lineWidth = 2;
             ctx.stroke();
 
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
+            ctx.strokeStyle = 'rgba(203, 177, 139, 0.25)';
             ctx.lineWidth = 2.2;
             ctx.beginPath();
             ctx.moveTo(0, 160);
@@ -1609,7 +1609,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             ctx.stroke();
 
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#22d3ee';
+            ctx.fillStyle = '#cbb18b';
             ctx.font = '800 38px Inter, system-ui, sans-serif';
             ctx.fillText('CONNECT WITH ME', w / 2, 285);
 
@@ -1619,7 +1619,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             roundRect2d(ctx, qrX, qrY, qrSize, qrSize, 40);
             ctx.fillStyle = '#f8fafc';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.55)';
+            ctx.strokeStyle = 'rgba(203, 177, 139, 0.55)';
             ctx.lineWidth = 4;
             ctx.stroke();
 
@@ -1659,7 +1659,7 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             ctx.font = '500 34px Inter, system-ui, sans-serif';
             ctx.fillText("STDI Imam Syafi'i Jember", w / 2, 1030);
 
-            ctx.fillStyle = '#22d3ee';
+            ctx.fillStyle = '#cbb18b';
             ctx.font = '700 29px Inter, system-ui, sans-serif';
             ctx.fillText('AI & SYSTEM BUILDER • 2026', w / 2, h - 165);
           }
@@ -1686,12 +1686,12 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
             const ink = lum(color) > 0.5 ? [0, 0, 0] : [1, 1, 1];
             ctx.fillStyle = toCss(ink, 0.05);
             for (let y = 0; y < along; y += 4) ctx.fillRect(0, y, across, 1);
-            ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+            ctx.fillStyle = 'rgba(52, 125, 187, 0.28)';
             for (let y = 0; y < along; y += 14) {
               ctx.fillRect(across * 0.075, y, 2, 8);
               ctx.fillRect(across * 0.925 - 2, y, 2, 8);
             }
-            ctx.fillStyle = 'rgba(34, 211, 238, 0.65)';
+            ctx.fillStyle = 'rgba(203, 177, 139, 0.65)';
             for (let y = 6; y < along; y += 26) {
               ctx.fillRect(across * 0.5 - 2, y, 4, 14);
             }
@@ -3287,15 +3287,15 @@ document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Por
         '<svg viewBox="0 0 2400 52" preserveAspectRatio="none">' +
           '<defs>' +
             '<linearGradient id="portWaveFill" x1="0%" y1="0%" x2="0%" y2="100%">' +
-              '<stop offset="0%" stop-color="#60a5fa" stop-opacity="0.46"/>' +
-              '<stop offset="100%" stop-color="#2563eb" stop-opacity="0.06"/>' +
+              '<stop offset="0%" stop-color="#5b9bd0" stop-opacity="0.46"/>' +
+              '<stop offset="100%" stop-color="#1d4f8a" stop-opacity="0.06"/>' +
             '</linearGradient>' +
             '<linearGradient id="portWaveStroke" x1="0%" y1="0%" x2="100%" y2="0%">' +
-              '<stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>' +
-              '<stop offset="46%" stop-color="#60a5fa" stop-opacity="0.75"/>' +
+              '<stop offset="0%" stop-color="#347dbb" stop-opacity="0.35"/>' +
+              '<stop offset="46%" stop-color="#5b9bd0" stop-opacity="0.75"/>' +
               '<stop offset="50%" stop-color="#93c5fd" stop-opacity="1"/>' +
-              '<stop offset="54%" stop-color="#60a5fa" stop-opacity="0.75"/>' +
-              '<stop offset="100%" stop-color="#3b82f6" stop-opacity="0.35"/>' +
+              '<stop offset="54%" stop-color="#5b9bd0" stop-opacity="0.75"/>' +
+              '<stop offset="100%" stop-color="#347dbb" stop-opacity="0.35"/>' +
             '</linearGradient>' +
           '</defs>' +
           '<path d="M 1110 51 C 1150 51, 1160 5, 1200 5 C 1240 5, 1250 51, 1290 51 Z" fill="url(#portWaveFill)"/>' +
@@ -5886,7 +5886,7 @@ void main() {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
       const lineHex = isPrimary
-        ? (isLight ? '#2563eb' : '#60a5fa')
+        ? (isLight ? '#1d4f8a' : '#5b9bd0')
         : (isLight ? '#334155' : '#ffffff');
       const baseHex = isPrimary
         ? (isLight ? '#93c5fd' : '#2b4a78')
@@ -6167,7 +6167,7 @@ void main() {
 })();
 
 /* =========================================================================
-   TEMA AI GELAP: NEURAL CYAN & ELECTRIC BLUE (DARK MODE ONLY)
+   TEMA GELAP: GRADASI BIRU-AMBER (DARK MODE ONLY)
    - Mengunci Dark Mode & menyembunyikan tombol ganti tema
    - Mengganti langit bintang menjadi Jaringan Saraf AI interaktif + Data Pulse
    - Menambahkan animasi AI Neural Boot (opsional via AI_THEME_CONFIG)
@@ -6175,8 +6175,8 @@ void main() {
 (function () {
   const AI_THEME_CONFIG = {
     useAiBootPreloader: true,        // Ubah ke false jika tetap ingin memakai video opening lama
-    nodeColorBlue: '59, 130, 246',   // Electric Blue (#3b82f6)
-    nodeColorCyan: '34, 211, 238',   // Neural Cyan (#22d3ee)
+    nodeColorBlue: '52, 125, 187',   // Electric Blue (#347dbb)
+    nodeColorCyan: '203, 177, 139',   // Neural Cyan (#cbb18b)
     maxConnectDist: 145,
     cursorConnectDist: 195
   };
@@ -6473,15 +6473,10 @@ void main() {
 
     preloader.classList.add('ai-boot-preloader');
     preloader.innerHTML =
-      '<div class="ai-boot-shell">' +
-        '<div class="ai-boot-core" aria-hidden="true">' +
-          '<span class="ai-boot-ring ai-boot-ring-outer"></span>' +
-          '<span class="ai-boot-ring ai-boot-ring-inner"></span>' +
-          '<span class="ai-boot-dot"></span>' +
-        '</div>' +
-        '<div class="ai-boot-tag">NEURAL INTERFACE • v2.6</div>' +
-        '<div class="ai-boot-status" id="ai-boot-status">INITIALIZING AI SYSTEM...</div>' +
-        '<div class="ai-boot-bar"><span class="ai-boot-progress" id="ai-boot-progress"></span></div>' +
+      '<div class="gx-boot-shell">' +
+        '<div class="gx-boot-name">BHEKTI</div>' +
+        '<div class="gx-boot-line"><span class="ai-boot-progress gx-boot-progress" id="ai-boot-progress"></span></div>' +
+        '<div class="gx-boot-status ai-boot-status" id="ai-boot-status">PORTOFOLIO</div>' +
       '</div>';
 
     const statusEl = document.getElementById('ai-boot-status');
@@ -6489,17 +6484,17 @@ void main() {
 
     setTimeout(function () {
       if (progEl) progEl.style.width = '48%';
-      if (statusEl) statusEl.textContent = 'LOADING NEURAL MODULES...';
+      if (statusEl) statusEl.textContent = 'MEMUAT';
     }, 180);
 
     setTimeout(function () {
       if (progEl) progEl.style.width = '88%';
-      if (statusEl) statusEl.textContent = 'CALIBRATING WORKSPACE...';
+      if (statusEl) statusEl.textContent = 'MENYIAPKAN';
     }, 680);
 
     setTimeout(function () {
       if (progEl) progEl.style.width = '100%';
-      if (statusEl) statusEl.textContent = 'SYSTEM ONLINE';
+      if (statusEl) statusEl.textContent = 'SIAP';
     }, 1150);
 
     setTimeout(function () {
@@ -6530,9 +6525,7 @@ void main() {
 
   function bootAiTheme() {
     enforceDarkOnly();
-    initNeuralBackground();
     initAiBootPreloader();
-    mountHeroAiBadge();
     setTimeout(hideLegacyStarfield, 350);
   }
 
@@ -6731,7 +6724,7 @@ void main() {
             '</div>' +
             '<div>' +
               '<div class="bai-title" id="bai-title">Ask Bhekti AI</div>' +
-              '<div class="bai-sub"><span class="bai-live-dot"></span>NEURAL PORTFOLIO ASSISTANT</div>' +
+              '<div class="bai-sub"><span class="bai-live-dot"></span>PORTFOLIO ASSISTANT</div>' +
             '</div>' +
           '</div>' +
           '<div class="bai-header-actions">' +
@@ -7234,10 +7227,10 @@ void main() {
 
     // Palet Neural Cyan & Electric Blue (seragam dengan tema AI)
     const palettes = [
-      { bg1: '#0c1d3d', bg2: '#050a16', primary: '#22d3ee', secondary: '#3b82f6', glow: '#67e8f9' },
-      { bg1: '#0b1a36', bg2: '#040812', primary: '#38bdf8', secondary: '#6366f1', glow: '#7dd3fc' },
-      { bg1: '#0a2233', bg2: '#050a14', primary: '#2dd4bf', secondary: '#2563eb', glow: '#5eead4' },
-      { bg1: '#101938', bg2: '#050915', primary: '#22d3ee', secondary: '#818cf8', glow: '#a5f3fc' }
+      { bg1: '#0c1d3d', bg2: '#050a16', primary: '#cbb18b', secondary: '#347dbb', glow: '#e0c49b' },
+      { bg1: '#0b1a36', bg2: '#040812', primary: '#347dbb', secondary: '#6366f1', glow: '#7dd3fc' },
+      { bg1: '#0a2233', bg2: '#050a14', primary: '#2dd4bf', secondary: '#1d4f8a', glow: '#5eead4' },
+      { bg1: '#101938', bg2: '#050915', primary: '#cbb18b', secondary: '#818cf8', glow: '#a5f3fc' }
     ];
     const pal = palettes[hash % palettes.length];
 
@@ -7248,7 +7241,7 @@ void main() {
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, size, size);
 
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+    ctx.strokeStyle = 'rgba(52, 125, 187, 0.08)';
     ctx.lineWidth = 1;
     for (let g = 24; g < size; g += 24) {
       ctx.beginPath();
@@ -7331,7 +7324,7 @@ void main() {
       [76, 52, 28].forEach(function (rad, idx) {
         ctx.save();
         ctx.strokeStyle = idx === 1 ? pal.primary : pal.secondary;
-        ctx.fillStyle = idx === 2 ? pal.primary : 'rgba(34, 211, 238, 0.08)';
+        ctx.fillStyle = idx === 2 ? pal.primary : 'rgba(203, 177, 139, 0.08)';
         ctx.lineWidth = idx === 1 ? 3 : 2;
         ctx.shadowColor = pal.primary;
         ctx.shadowBlur = idx === 2 ? 18 : 10;
@@ -7419,7 +7412,7 @@ void main() {
       ctx.fillRect(0, y, size, 1);
     }
 
-    return { canvas: canvas, code: 'NEURAL-' + codeHex };
+    return { canvas: canvas, code: 'BN-' + codeHex };
   }
 
   function canvasToPngFile(canvas, filename) {
@@ -7493,12 +7486,12 @@ void main() {
           '<span class="ai-avatar-dice" aria-hidden="true">🎲</span>' +
           '<span class="ai-avatar-btn-text" id="ai-avatar-btn-text">Generate AI Avatar</span>' +
         '</button>' +
-        '<span class="ai-avatar-hint" id="ai-avatar-hint">Otomatis dari namamu • Tema Neural Cyan</span>' +
+        '<span class="ai-avatar-hint" id="ai-avatar-hint">Otomatis dari namamu • Tema Gradasi</span>' +
       '</div>' +
       '<div class="ai-avatar-preview" id="ai-avatar-preview" hidden>' +
         '<img class="ai-avatar-thumb" id="ai-avatar-thumb" alt="Cyber AI Avatar" />' +
         '<div class="ai-avatar-meta">' +
-          '<span class="ai-avatar-code" id="ai-avatar-code">NEURAL-0000</span>' +
+          '<span class="ai-avatar-code" id="ai-avatar-code">BN-0000</span>' +
           '<span class="ai-avatar-status" id="ai-avatar-status">Avatar AI aktif siap dikirim</span>' +
         '</div>' +
         '<button type="button" class="ai-avatar-clear" id="ai-avatar-clear" title="Hapus Avatar AI" aria-label="Hapus Avatar AI">✕</button>' +
@@ -7529,7 +7522,7 @@ void main() {
       if (hintEl) {
         hintEl.textContent = isEn
           ? 'Unique cyber avatar from your name'
-          : 'Otomatis dari namamu • Tema Neural Cyan';
+          : 'Otomatis dari namamu • Tema Gradasi';
       }
       if (statusEl) {
         statusEl.textContent = isEn
@@ -7763,7 +7756,7 @@ void main() {
         'Desain 3D dan efek cahayanya terasa sangat niat dan modern seperti produk teknologi beneran. Tertarik banget melihat perkembangan proyek AI seperti MYDAY AI ke depannya!'
       ];
       const startersEn = [
-        'Super impressive and futuristic portfolio! The AI neural theme, interactive 3D lanyard, and real digital systems really stand out. Wishing you continued success!',
+        'Super impressive and futuristic portfolio! The gradient theme, interactive 3D lanyard, and real digital systems really stand out. Wishing you continued success!',
         'Love seeing the unique blend of legal studies and AI system building here. The micro-interactions feel super smooth—keep up the awesome work!',
         'The 3D visuals and lighting effects feel like a real tech product. Excited to see what AI workflows and projects you build next!'
       ];
@@ -7946,7 +7939,7 @@ void main() {
 
       const isEn = getLang() === 'en';
       if (polishLabel) polishLabel.textContent = isEn ? 'Polishing...' : 'Merapikan...';
-      if (statusEl) statusEl.textContent = isEn ? 'NEURAL REWRITE...' : 'MEMPROSES KALIMAT...';
+      if (statusEl) statusEl.textContent = isEn ? 'MENULIS ULANG...' : 'MEMPROSES KALIMAT...';
 
       const words = targetText.split(/(\s+)/);
       let idx = 0;
@@ -8123,7 +8116,7 @@ void main() {
           '<div class="ai-module-bar-left">' +
             '<span class="ai-module-dot"></span>' +
             '<span class="ai-module-code">' +
-              (item.isGuestbook ? 'NEURAL_GUESTBOOK // ACTIVE' : 'DIRECT_CHANNEL // WHATSAPP & MAIL') +
+              (item.isGuestbook ? 'GUESTBOOK // AKTIF' : 'DIRECT_CHANNEL // WHATSAPP & MAIL') +
             '</span>' +
           '</div>' +
           '<div class="ai-module-bar-right">' +
