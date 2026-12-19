@@ -12,15 +12,15 @@
   <meta property="og:image" content="images/foto-diri.jpg" />
   <meta property="og:type" content="website" />
 
-  <!-- Editorial condensed typography inspired by the uploaded reference -->
+  <!-- Poppins light, mengikuti template presentasi referensi -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Memuat tema tersimpan sebelum halaman digambar -->
   <script>
     (function () {
-      const savedTheme = localStorage.getItem('bhekti_theme') || 'dark';
+      const savedTheme = 'dark';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   </script>
@@ -30,20 +30,14 @@
 <body class="is-preloading">
   <!-- ================= LAYAR INTRO PETIR (PRELOADER) ================= -->
   <div id="preloader" class="ai-boot-preloader">
-  <div class="ai-boot-shell">
-    <div class="ai-boot-core" aria-hidden="true">
-      <span class="ai-boot-ring ai-boot-ring-outer"></span>
-      <span class="ai-boot-ring ai-boot-ring-inner"></span>
-      <span class="ai-boot-dot"></span>
+  <div class="gx-boot-shell">
+      <div class="gx-boot-name">BHEKTI</div>
+      <div class="gx-boot-line"><span class="ai-boot-progress gx-boot-progress" id="ai-boot-progress"></span></div>
+      <div class="gx-boot-status ai-boot-status" id="ai-boot-status">PORTOFOLIO</div>
     </div>
-    <div class="ai-boot-tag">NEURAL INTERFACE • v2.6</div>
-    <div class="ai-boot-status" id="ai-boot-status">INITIALIZING AI SYSTEM...</div>
-    <div class="ai-boot-bar"><span class="ai-boot-progress" id="ai-boot-progress"></span></div>
   </div>
-</div>
 
-  <!-- ================= LATAR JARINGAN SARAF AI ================= -->
-
+  
   <!-- Garis progres baca paling atas -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
