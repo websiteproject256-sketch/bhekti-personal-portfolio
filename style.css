@@ -14068,33 +14068,19 @@ html,body{background:#000!important;overflow-x:clip}
 body{font-family:'Poppins',sans-serif!important;font-weight:300!important;letter-spacing:0!important}
 /* matikan sisa elemen bertema AI */
 .ai-neural-bg-layer,#ai-neural-bg-layer,.ai-status-chip,#ai-hero-status-chip,.ai-tech-grid,.ai-ambient-orb{display:none!important}
-/* blob fixed lama dibuat samar; blob utama sekarang per-section */
-body::before{opacity:.35!important}
-main{position:relative}
-.section{position:relative}
-.section>.container{position:relative;z-index:1}
-.section::before{
-  content:"";position:absolute;z-index:0;pointer-events:none;filter:blur(46px);opacity:.95;
-  width:130%;left:-15%;height:78%;top:8%;
+/* Latar DIAM: satu lapisan gradasi fixed, hanya konten yang bergerak saat scroll */
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;opacity:1;
   background:
-    radial-gradient(ellipse 22% 26% at 20% 72%,rgba(17,86,158,.78),transparent 74%),
-    radial-gradient(ellipse 26% 28% at 44% 52%,rgba(52,100,152,.62),transparent 76%),
-    radial-gradient(ellipse 20% 26% at 66% 34%,rgba(24,82,142,.7),transparent 76%),
-    radial-gradient(ellipse 15% 24% at 82% 30%,rgba(176,116,56,.62),transparent 76%);
-  transform:rotate(-14deg);
+    radial-gradient(ellipse 24% 15% at 22% 74%,rgba(17,86,158,.85),transparent 78%),
+    radial-gradient(ellipse 28% 17% at 42% 54%,rgba(52,100,152,.7),transparent 78%),
+    radial-gradient(ellipse 22% 16% at 64% 36%,rgba(24,82,142,.78),transparent 80%),
+    radial-gradient(ellipse 15% 15% at 78% 32%,rgba(190,124,58,.72),transparent 78%);
+  filter:blur(46px);transform:rotate(-22deg) scale(1.1);will-change:transform;
 }
-#hero::before{top:14%;height:80%}
-#about::before{transform:rotate(11deg);top:-4%;height:60%;
-  background:
-    radial-gradient(ellipse 24% 30% at 14% 38%,rgba(17,70,130,.7),transparent 74%),
-    radial-gradient(ellipse 22% 28% at 40% 22%,rgba(52,100,152,.55),transparent 76%),
-    radial-gradient(ellipse 14% 26% at 58% 14%,rgba(176,116,56,.55),transparent 76%)}
-#portfolio::before{transform:rotate(-6deg);top:-6%;height:54%;
-  background:
-    radial-gradient(ellipse 30% 28% at 22% 30%,rgba(17,86,158,.6),transparent 76%),
-    radial-gradient(ellipse 28% 26% at 52% 18%,rgba(52,100,152,.5),transparent 78%),
-    radial-gradient(ellipse 14% 24% at 86% 16%,rgba(176,116,56,.5),transparent 76%)}
-#contact::before{transform:rotate(-20deg);top:4%;height:72%}
+body::after{position:fixed!important;inset:0;z-index:-1;pointer-events:none}
+main{position:relative}
+.section,.hero-section,.contact-section,.site-footer{position:relative;background:transparent!important}
 /* tipografi: Poppins Light, kapital, garis krem */
 .section-big-title,.hero-display,.about-name,.panel-title-accent{
   font-family:'Poppins',sans-serif!important;font-weight:200!important;
@@ -14147,4 +14133,4 @@ main{position:relative}
 .gx-boot-status{font:300 .7rem 'Poppins',sans-serif;letter-spacing:.32em;color:var(--text-muted)}
 #scroll-progress{background:linear-gradient(90deg,#12335f,#d2b896)!important}
 ::selection{background:rgba(210,184,150,.35);color:#fff}
-@media(max-width:680px){.section::before{width:180%;left:-40%;filter:blur(36px)}}
+@media(max-width:680px){body::before{inset:-35%;filter:blur(34px)}}
