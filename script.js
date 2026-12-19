@@ -958,21 +958,21 @@
     stage.addEventListener('pointerenter', function (e) {
       updatePosition(e.clientX, e.clientY);
       stage.classList.add('is-revealing');
-      setTargetRadius(92);
+      setTargetRadius(46);
     });
 
     stage.addEventListener('pointermove', function (e) {
       updatePosition(e.clientX, e.clientY);
       if (targetRadius === 0) {
         stage.classList.add('is-revealing');
-        setTargetRadius(92);
+        setTargetRadius(46);
       }
     });
 
     stage.addEventListener('pointerdown', function (e) {
       updatePosition(e.clientX, e.clientY);
       stage.classList.add('is-revealing');
-      setTargetRadius(104);
+      setTargetRadius(52);
     });
 
     stage.addEventListener('pointerleave', function () {
