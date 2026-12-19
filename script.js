@@ -562,41 +562,242 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. BINTANG KILAU MELUNCUR DI ATAS NAVBAR KAPSUL
+     3. PILL NAV — NAVBAR ATAS (FILL HOVER + SPRING DOT INDICATOR)
      ----------------------------------------------------------------------- */
-  function positionNavSparkle() {
+  function initPillNav() {
     const nav = document.getElementById('floating-nav');
-    const sparkle = document.getElementById('nav-sparkle');
-    if (!nav || !sparkle) return;
+    if (!nav || nav.dataset.pillMounted === 'true') return;
 
-    // Ganti maskot bintang menjadi garis lengkungan cahaya biru sekali saja
-    if (sparkle.dataset.waveMounted !== 'true') {
-      sparkle.dataset.waveMounted = 'true';
-      sparkle.innerHTML =
-        '<svg viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">' +
-          '<defs>' +
-            '<linearGradient id="navWaveFill" x1="0%" y1="0%" x2="0%" y2="100%">' +
-              '<stop offset="0%" stop-color="#5b9bd0" stop-opacity="0.48"/>' +
-              '<stop offset="100%" stop-color="#1d4f8a" stop-opacity="0.06"/>' +
-            '</linearGradient>' +
-            '<linearGradient id="navWaveStroke" x1="0%" y1="0%" x2="100%" y2="0%">' +
-              '<stop offset="0%" stop-color="#347dbb" stop-opacity="0.35"/>' +
-              '<stop offset="44%" stop-color="#5b9bd0" stop-opacity="0.75"/>' +
-              '<stop offset="50%" stop-color="#93c5fd" stop-opacity="1"/>' +
-              '<stop offset="56%" stop-color="#5b9bd0" stop-opacity="0.75"/>' +
-              '<stop offset="100%" stop-color="#347dbb" stop-opacity="0.35"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<path d="M 538 47 C 566 47, 572 6, 600 6 C 628 6, 634 47, 662 47 Z" fill="url(#navWaveFill)"/>' +
-          '<path d="M 0 47 L 538 47 C 566 47, 572 6, 600 6 C 628 6, 634 47, 662 47 L 1200 47" fill="none" stroke="url(#navWaveStroke)" stroke-width="2.4" stroke-linecap="round"/>' +
-        '</svg>';
+    const links = Array.prototype.slice.call(nav.querySelectorAll('a.nav-item'));
+    if (!links.length) return;
+
+    nav.dataset.pillMounted = 'true';
+    nav.classList.add('pill-nav');
+
+    const oldSparkle = document.getElementById('nav-sparkle');
+    if (oldSparkle) oldSparkle.remove();
+
+    const bar = document.createElement('div');
+    bar.className = 'pill-nav__bar';
+
+    const track = document.createElement('div');
+    track.className = 'pill-nav__track';
+
+    const list = document.createElement('ul');
+    list.className = 'pill-nav__list';
+
+    const slots = [];
+    links.forEach(function (link) {
+      const li = document.createElement('li');
+      li.className = 'pill-nav__slot';
+
+      const labelText = link.textContent.trim();
+      const i18nKey = link.getAttribute('data-i18n');
+      if (i18nKey) link.removeAttribute('data-i18n');
+
+      link.classList.add('pill-nav__item');
+      link.innerHTML =
+        '<span class="pill-nav__fill" aria-hidden="true"></span>' +
+        '<span class="pill-nav__face"' + (i18nKey ? ' data-i18n="' + escapeHtml(i18nKey) + '"' : '') + '>' + escapeHtml(labelText) + '</span>' +
+        '<span class="pill-nav__face-alt" aria-hidden="true"' + (i18nKey ? ' data-i18n="' + escapeHtml(i18nKey) + '"' : '') + '>' + escapeHtml(labelText) + '</span>';
+
+      li.appendChild(link);
+      list.appendChild(li);
+      slots.push(li);
+    });
+
+    const dot = document.createElement('span');
+    dot.className = 'pill-nav__dot';
+    dot.setAttribute('aria-hidden', 'true');
+
+    const rim = document.createElement('span');
+    rim.className = 'pill-nav__rim';
+    rim.setAttribute('aria-hidden', 'true');
+
+    track.appendChild(list);
+    track.appendChild(dot);
+    bar.appendChild(track);
+    bar.appendChild(rim);
+
+    nav.innerHTML = '';
+    nav.appendChild(bar);
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bounce = 0.3;
+    const rects = [];
+    const state = {
+      dotX: 0,
+      dotVelocity: 0,
+      dotAlpha: 0,
+      hover: -1,
+      focus: false
+    };
+    let raf = 0;
+    let last = 0;
+
+    const getActiveIndex = function () {
+      for (let i = 0; i < links.length; i++) {
+        if (links[i].classList.contains('active')) return i;
+      }
+      return 0;
+    };
+
+    const measure = function () {
+      slots.forEach(function (slot, idx) {
+        rects[idx] = { left: slot.offsetLeft, width: slot.offsetWidth };
+        const reach = Math.ceil(2 * Math.sqrt(Math.pow(slot.offsetWidth / 2, 2) + Math.pow(slot.offsetHeight, 2))) + 2;
+        slot.style.setProperty('--pn-fill', reach + 'px');
+      });
+    };
+
+    const sync = function () {
+      const activeIdx = getActiveIndex();
+      slots.forEach(function (slot, idx) {
+        const hovered = state.hover === idx;
+        if (hovered) slot.setAttribute('data-hover', '');
+        else slot.removeAttribute('data-hover');
+      });
+      if (state.hover >= 0 && state.hover === activeIdx) {
+        nav.setAttribute('data-dot-lit', '');
+      } else {
+        nav.removeAttribute('data-dot-lit');
+      }
+    };
+
+    const render = function () {
+      const pull = Math.min(2.2, Math.max(0, Math.abs(state.dotVelocity) / 700));
+      dot.style.transform = 'translate3d(' + state.dotX.toFixed(2) + 'px, 0, 0) scaleX(' + (1 + pull).toFixed(3) + ')';
+      dot.style.opacity = String(state.dotAlpha);
+    };
+
+    const tick = function (now) {
+      raf = 0;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      last = now;
+      const activeIdx = getActiveIndex();
+      const targetRect = rects[activeIdx];
+      let busy = false;
+
+      if (targetRect) {
+        const center = targetRect.left + targetRect.width / 2;
+        if (state.dotAlpha < 0.02) {
+          state.dotX = center;
+          state.dotVelocity = 0;
+        }
+        if (reduce) {
+          state.dotX = center;
+          state.dotVelocity = 0;
+        } else {
+          const k = 360;
+          const steps = Math.ceil(dt / (1 / 240));
+          const h = dt / steps;
+          for (let i = 0; i < steps; i++) {
+            state.dotVelocity += (-k * (state.dotX - center) - 2 * (1 - 0.5 * bounce) * Math.sqrt(k) * state.dotVelocity) * h;
+            state.dotX += state.dotVelocity * h;
+          }
+        }
+        state.dotAlpha += (1 - state.dotAlpha) * (reduce ? 1 : 1 - Math.exp(-dt / 0.1));
+        if (Math.abs(state.dotX - center) > 0.05 || Math.abs(state.dotVelocity) > 0.5 || state.dotAlpha < 0.999) {
+          busy = true;
+        }
+      }
+
+      render();
+      if (busy) raf = requestAnimationFrame(tick);
+    };
+
+    const wake = function () {
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    slots.forEach(function (slot, idx) {
+      slot.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return;
+        state.hover = idx;
+        state.focus = false;
+        sync();
+      });
+      slot.addEventListener('focusin', function (e) {
+        if (e.target && e.target.matches && e.target.matches(':focus-visible')) {
+          state.focus = true;
+          state.hover = idx;
+          sync();
+        }
+      });
+      slot.addEventListener('focusout', function () {
+        if (!state.focus) return;
+        state.focus = false;
+        state.hover = -1;
+        sync();
+      });
+    });
+
+    track.addEventListener('pointerleave', function () {
+      if (state.focus) return;
+      state.hover = -1;
+      sync();
+    });
+
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(function () {
+        measure();
+        render();
+        wake();
+      });
+      ro.observe(track);
     }
 
-    const activeLink = nav.querySelector('.nav-item.active') || nav.querySelector('.nav-item');
-    if (!activeLink) return;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        measure();
+        sync();
+        wake();
+      });
+    }
 
-    const centerOffset = activeLink.offsetLeft + activeLink.offsetWidth / 2 - sparkle.offsetWidth / 2;
-    sparkle.style.transform = 'translateX(' + centerOffset.toFixed(1) + 'px)';
+    // Animasi intro PillNav (clipPath reveal)
+    if (!reduce && bar.animate) {
+      const w = bar.offsetWidth || 360;
+      const h = bar.offsetHeight || 44;
+      bar.animate(
+        [
+          { clipPath: 'inset(0px ' + Math.max(0, w - h) + 'px 0px 0px round ' + (h / 2) + 'px)' },
+          { clipPath: 'inset(0px 0px 0px 0px round ' + (h / 2) + 'px)' }
+        ],
+        { duration: 760, delay: 90, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+      );
+      slots.forEach(function (slot, idx) {
+        slot.animate(
+          [
+            { opacity: 0, transform: 'translateX(-10px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+          ],
+          { duration: 560, delay: 200 + idx * 50, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        );
+      });
+    }
+
+    nav._pillRefresh = function () {
+      measure();
+      sync();
+      wake();
+    };
+
+    measure();
+    sync();
+    render();
+    wake();
+  }
+
+  function positionNavSparkle() {
+    initPillNav();
+    const nav = document.getElementById('floating-nav');
+    if (nav && nav._pillRefresh) {
+      nav._pillRefresh();
+    }
   }
 
   function updateScrollUI() {
@@ -3562,7 +3763,6 @@ void main() {
       }
       const room = MAX_DROPS - drops.length;
       if (room <= 0) {
-        // Jika slot partikel penuh saat klik sangat cepat, alihkan sisa massa langsung agar tidak nyangkut
         const host = pill(to);
         host.mass = Math.min(1, host.mass + available);
         source.mass = Math.max(0, source.mass - available);
@@ -3738,7 +3938,6 @@ void main() {
         }
       }
 
-      // Pastikan tab lama yang sudah tidak punya partikel keluar benar-benar kosong (anti bulatan nyangkut)
       pills.forEach(function (state, index) {
         if (index === target) return;
         let hasActiveDrain = false;
