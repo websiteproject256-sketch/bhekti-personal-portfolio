@@ -14054,3 +14054,20 @@ body .fold-text .fold-text-slat[data-fold-slat='b'] {
   pointer-events: none;
   user-select: none;
 }
+
+
+/* FIX: judul hero memakai gradasi background-clip:text pada <h1>, sementara huruf fold-text
+   berada di layer 3D sendiri sehingga mask gradasi menumpuk di pojok kiri-atas.
+   Judul yang berisi fold-text memakai warna solid. */
+#hero .hero-display,
+#hero .hero-display .fold-text {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #f4f2ef !important;
+  color: #f4f2ef !important;
+}
+.fold-text-piece[data-fold-text]::after,
+.fold-text-slat[data-fold-text]::after {
+  -webkit-text-fill-color: #000 !important;
+}

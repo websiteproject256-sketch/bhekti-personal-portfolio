@@ -1068,8 +1068,13 @@
   /* HERO + WIDGET 4 FAKTA ANGKA */
   /* HERO + KARTU ID GANTUNG ELASTIS 3D (LANYARD) */
   function renderHero(data) {
-    document.getElementById('hero-line-1').textContent = currentLang === 'id' ? 'Selamat Datang di' : 'Welcome to';
-document.getElementById('hero-line-2').textContent = currentLang === 'id' ? 'Portofolio Saya' : 'My Portfolio';
+    const heroTitle = currentLang === 'id' ? 'Selamat Datang di Portofolio Saya' : 'Welcome to My Portfolio';
+    if (typeof window.setWelcomeFoldText === 'function') {
+      window.setWelcomeFoldText(heroTitle);
+    } else {
+      const heroH1 = document.querySelector('#hero .hero-display');
+      if (heroH1) heroH1.textContent = heroTitle;
+    }
     document.getElementById('hero-subtagline').textContent = data.hero.subtagline;
     startTypewriter(data.hero.typewriter);
 
@@ -7709,7 +7714,7 @@ void main() {
 
     for (let i = 0; i < candidates.length; i++) {
       const el = candidates[i];
-      if (el.closest('#preloader') || el.dataset.foldTextMounted === 'true') continue;
+      if (el.closest('#preloader') || el.closest('.fold-text') || el.dataset.foldTextMounted === 'true') continue;
       const text = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
       if (text === normalizedTarget) {
         // Pilih elemen terdalam supaya tidak menimpa pembungkus besar
@@ -8045,9 +8050,26 @@ void main() {
   }
 
   function initWelcomeFoldText() {
+    if (document.querySelector('#hero .fold-text')) return;
+    const heroH1 = document.querySelector('#hero .hero-display');
+    if (heroH1 && heroH1.dataset.foldTextMounted !== 'true' && heroH1.textContent.trim()) {
+      mountFoldText(heroH1, Object.assign({}, FOLD_TEXT_CONFIG, { targetText: heroH1.textContent.replace(/\s+/g, ' ').trim() }));
+      return;
+    }
     const el = findWelcomeElement(FOLD_TEXT_CONFIG.targetText);
     if (el) mountFoldText(el, FOLD_TEXT_CONFIG);
   }
+
+  // Dipanggil renderHero() saat bahasa berganti: pasang ulang animasi dengan teks baru
+  window.setWelcomeFoldText = function (text) {
+    const heroH1 = document.querySelector('#hero .hero-display');
+    if (!heroH1) return;
+    const current = (heroH1.querySelector('.fold-text-sr-only') || heroH1).textContent.replace(/\s+/g, ' ').trim();
+    if (current === text) return;
+    delete heroH1.dataset.foldTextMounted;
+    heroH1.textContent = text;
+    mountFoldText(heroH1, Object.assign({}, FOLD_TEXT_CONFIG, { targetText: text }));
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initWelcomeFoldText);
