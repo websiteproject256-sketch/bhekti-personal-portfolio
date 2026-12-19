@@ -13581,6 +13581,18 @@ main{position:relative}
 
 #reveal-layer-back {
   filter: none !important;
+  -webkit-mask-image: radial-gradient(
+    circle var(--reveal-r, 0px) at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    #000 66%,
+    rgba(0, 0, 0, 0.55) 84%,
+    transparent 100%
+  ) !important;
+  mask-image: radial-gradient(
+    circle var(--reveal-r, 0px) at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    #000 66%,
+    rgba(0, 0, 0, 0.55) 84%,
+    transparent 100%
+  ) !important;
 }
 
 #reveal-layer-back img {
