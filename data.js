@@ -35,8 +35,8 @@ const SITE_CONFIG = {
 
   // Lokasi file foto utama di folder "images/"
   photos: {
-    portraitFront: 'images/foto-diri.jpg',   // Foto depan (formal / utama)
-    portraitBack: 'images/foto-diri-2.jpg',  // Foto di baliknya (muncul saat disapu kursor)
+    portraitFront: 'images/foto-depan.jpg',   // Foto depan (formal / utama)
+    portraitBack: 'images/foto-pixel.jpg',  // Foto di baliknya (muncul saat disapu kursor)
     running: 'images/lari.jpg'               // Foto aktivitas lari
   }
 };
