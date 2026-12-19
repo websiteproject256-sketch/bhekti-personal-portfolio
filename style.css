@@ -13096,16 +13096,14 @@ main{position:relative}
 }
 
 /* =========================================================================
-   GOOEY NAV — TAB NAVBAR PORTOFOLIO (WEBGL2 METABALL + BRANDING PORTFOLIO)
+   GOOEY NAV — TAB NAVBAR PORTOFOLIO (FULL-WIDTH + FIX OVERLAP & Z-INDEX)
    ========================================================================= */
 #portfolio-tabs.portfolio-tabs-bar,
 #portfolio-tabs.portfolio-tabs-bar.has-five-tabs {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
+  display: block !important;
   width: 100% !important;
   padding: 0 !important;
-  margin: 0 0 2.2rem !important;
+  margin: 0 0 1.85rem !important;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -13121,14 +13119,13 @@ main{position:relative}
   --gn-frame-highlight: rgba(255, 255, 255, 0.12);
   --gn-frame-shadow: 0 22px 44px -20px rgba(0, 0, 0, 0.85), 0 6px 16px -8px rgba(18, 51, 95, 0.45);
   --gn-ink: #ffffff;
-  --gn-muted: rgba(255, 255, 255, 0.68);
+  --gn-muted: rgba(255, 255, 255, 0.72);
   --gn-pill: var(--cream, #d2b896);
   --gn-active-ink: #0a0a0a;
 
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
+  display: block;
+  width: 100%;
   border-radius: 999px;
   font-family: 'Poppins', sans-serif;
   user-select: none;
@@ -13156,14 +13153,38 @@ main{position:relative}
 .gooey-nav__stage {
   position: relative;
   z-index: 1;
-  display: inline-flex;
-  align-items: center;
+  display: block;
+  width: 100%;
 }
 
+/* Layer 1: Teks dasar (inactive) berada di bawah kapsul */
+.gooey-nav__list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 820px) {
+  .gooey-nav__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+/* Layer 2: Canvas WebGL2 & fallback pill menutupi teks dasar di area kapsul aktif */
 .gooey-nav__canvas {
   position: absolute;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .gooey-nav__fallback {
@@ -13173,23 +13194,11 @@ main{position:relative}
   border-radius: 999px;
   background: var(--gn-pill);
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
-.gooey-nav__list {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
+/* Layer 3: Teks aktif (warna gelap) ter-clip persis mengikuti kapsul di atas canvas */
 .gooey-nav__list--active {
   position: absolute;
   inset: 0;
@@ -13201,26 +13210,35 @@ main{position:relative}
 .gooey-nav__item {
   position: relative;
   display: flex;
+  width: 100%;
   margin: 0;
   padding: 0;
 }
 
+@media (max-width: 819px) {
+  .gooey-nav__item {
+    width: auto;
+  }
+}
+
+/* Pastikan teks base & overlay punya ukuran, padding, dan font-weight 100% IDENTIK */
 #portfolio-tabs .gooey-nav__link {
   position: relative;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0.4rem;
-  padding: 0.68rem 1.25rem !important;
+  width: 100% !important;
+  padding: 0.72rem 1rem !important;
   border: 0 !important;
   border-radius: 999px !important;
   background: transparent !important;
   box-shadow: none !important;
   color: var(--gn-muted) !important;
   font-family: 'Poppins', sans-serif !important;
-  font-size: 0.84rem !important;
-  font-weight: 400 !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
   letter-spacing: 0.04em !important;
+  line-height: 1.25 !important;
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.2s ease !important;
@@ -13244,16 +13262,17 @@ main{position:relative}
 
 .gooey-nav__label {
   display: inline-block;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 819px) {
   .gooey-nav--framed {
-    border-radius: 24px;
+    border-radius: 22px;
     padding: 6px;
   }
 
   #portfolio-tabs .gooey-nav__link {
+    width: auto !important;
     padding: 0.56rem 0.92rem !important;
     font-size: 0.78rem !important;
   }
