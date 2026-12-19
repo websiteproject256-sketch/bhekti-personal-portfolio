@@ -13598,3 +13598,118 @@ main{position:relative}
 #reveal-layer-back img {
   image-rendering: pixelated;
 }
+
+/* =========================================================================
+   OPENING: SPLIT CURTAIN EDITORIAL (TIRAI MEMBELAH)
+   ========================================================================= */
+#preloader.boot-preloader.is-curtain {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background: transparent !important;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.curtain-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #030406;
+  transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+.curtain-top {
+  top: 0;
+  background:
+    radial-gradient(ellipse 42% 65% at 78% 100%, rgba(206, 136, 62, 0.24), transparent 75%),
+    #030406;
+  border-bottom: 1px solid rgba(210, 184, 150, 0.14);
+}
+
+.curtain-bottom {
+  bottom: 0;
+  background:
+    radial-gradient(ellipse 46% 65% at 24% 0%, rgba(17, 86, 158, 0.28), transparent 75%),
+    #030406;
+  border-top: 1px solid rgba(210, 184, 150, 0.14);
+}
+
+.curtain-center {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.curtain-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 200;
+  font-size: clamp(2.1rem, 6vw, 4.2rem);
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  color: #f5f4f1;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.curtain-seam-track {
+  width: min(300px, 68vw);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.curtain-seam-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: #d2b896;
+  box-shadow: 0 0 12px rgba(210, 184, 150, 0.7);
+}
+
+.curtain-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+}
+
+.curtain-percent {
+  color: #d2b896;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.4em;
+  text-align: right;
+}
+
+/* Saat 100%: teks memudar & tirai membelah ke atas-bawah */
+#preloader.is-curtain.is-open {
+  pointer-events: none;
+}
+
+#preloader.is-curtain.is-open .curtain-center {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+#preloader.is-curtain.is-open .curtain-top {
+  transform: translateY(-102%);
+}
+
+#preloader.is-curtain.is-open .curtain-bottom {
+  transform: translateY(102%);
+}
