@@ -3513,9 +3513,12 @@ void main() {
 
     const shape = function (index, amount) {
       const rect = rects[index];
-      if (!rect || amount <= 0.002) return null;
-      const h = rect.h * Math.min(1.08, 0.42 + 0.58 * Math.sqrt(Math.max(0, amount)));
-      const w = Math.max(h, rect.w * Math.pow(Math.max(0, amount), 0.75));
+      const a = Math.max(0, amount);
+      if (!rect || a <= 0.008) return null;
+      const hFactor = a < 0.15 ? (a / 0.15) * 0.644 : 0.42 + 0.58 * Math.sqrt(a);
+      const h = rect.h * Math.min(1.08, hFactor);
+      const w = Math.max(h, rect.w * Math.pow(a, 0.75));
+      if (w <= 0.5 || h <= 0.5) return null;
       return { x: rect.x + rect.w / 2 - w / 2, y: rect.y + rect.h / 2 - h / 2, w: w, h: h };
     };
 
@@ -3553,10 +3556,19 @@ void main() {
       const rect = rects[from];
       if (!source || !rect || !rects[to]) return;
       const available = source.mass - source.outgoing;
-      if (available <= 0.002) return;
+      if (available <= 0.002) {
+        source.mass = Math.max(0, source.outgoing);
+        return;
+      }
       const room = MAX_DROPS - drops.length;
+      if (room <= 0) {
+        // Jika slot partikel penuh saat klik sangat cepat, alihkan sisa massa langsung agar tidak nyangkut
+        const host = pill(to);
+        host.mass = Math.min(1, host.mass + available);
+        source.mass = Math.max(0, source.mass - available);
+        return;
+      }
       const count = Math.min(room, Math.max(1, Math.round(Math.max(1, settings.particleCount) * available)));
-      if (count <= 0) return;
       const win = Math.max(0.15, settings.animationTime / 1000) * 0.16;
       for (let i = 0; i < count; i++) {
         const mass = available / count;
@@ -3726,6 +3738,23 @@ void main() {
         }
       }
 
+      // Pastikan tab lama yang sudah tidak punya partikel keluar benar-benar kosong (anti bulatan nyangkut)
+      pills.forEach(function (state, index) {
+        if (index === target) return;
+        let hasActiveDrain = false;
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          if (d.source === index && (d.state === 'waiting' || (d.state === 'flying' && d.given < d.mass))) {
+            hasActiveDrain = true;
+            break;
+          }
+        }
+        if (!hasActiveDrain) {
+          state.mass = 0;
+          state.outgoing = 0;
+        }
+      });
+
       const zeta = reduced ? 1 : 1 - 0.72 * clamp01(settings.wobble);
       const omega = 26;
       const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
@@ -3735,7 +3764,7 @@ void main() {
           state.velocity += (omega * omega * (state.mass - state.scale) - 2 * zeta * omega * state.velocity) * h;
           state.scale += state.velocity * h;
         }
-        if (index !== target && state.mass <= 0.002 && state.outgoing <= 0.002 && Math.abs(state.scale) < 0.004) {
+        if (index !== target && state.mass <= 0.002 && state.outgoing <= 0.002 && state.scale <= 0.01) {
           pills.delete(index);
         }
       });
