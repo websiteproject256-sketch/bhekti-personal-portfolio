@@ -7201,41 +7201,48 @@ void main() {
       try { v.pause(); } catch (e) {}
     });
 
-    preloader.classList.add('boot-preloader');
+    preloader.classList.add('boot-preloader', 'is-curtain');
     preloader.innerHTML =
-      '<div class="gx-boot-shell">' +
-        '<div class="gx-boot-name">BHEKTI</div>' +
-        '<div class="gx-boot-line"><span class="boot-progress gx-boot-progress" id="boot-progress"></span></div>' +
-        '<div class="gx-boot-status boot-status" id="boot-status">PORTOFOLIO</div>' +
+      '<div class="curtain-panel curtain-top" aria-hidden="true"></div>' +
+      '<div class="curtain-panel curtain-bottom" aria-hidden="true"></div>' +
+      '<div class="curtain-center">' +
+        '<div class="curtain-name">BHEKTI</div>' +
+        '<div class="curtain-seam-track"><span class="curtain-seam-fill" id="curtain-seam-fill"></span></div>' +
+        '<div class="curtain-meta">' +
+          '<span>PORTOFOLIO</span>' +
+          '<span class="curtain-percent" id="curtain-percent">00%</span>' +
+        '</div>' +
       '</div>';
 
-    const statusEl = document.getElementById('boot-status');
-    const progEl = document.getElementById('boot-progress');
+    const fillEl = document.getElementById('curtain-seam-fill');
+    const pctEl = document.getElementById('curtain-percent');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reduce ? 100 : 1250;
+    const startTime = performance.now();
 
-    setTimeout(function () {
-      if (progEl) progEl.style.width = '48%';
-      if (statusEl) statusEl.textContent = 'MEMUAT';
-    }, 180);
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const pct = Math.round(eased * 100);
 
-    setTimeout(function () {
-      if (progEl) progEl.style.width = '88%';
-      if (statusEl) statusEl.textContent = 'MENYIAPKAN';
-    }, 680);
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = String(pct).padStart(2, '0') + '%';
 
-    setTimeout(function () {
-      if (progEl) progEl.style.width = '100%';
-      if (statusEl) statusEl.textContent = 'SIAP';
-    }, 1150);
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        setTimeout(function () {
+          preloader.classList.add('is-open');
+          document.body.classList.remove('is-preloading');
+          setTimeout(function () {
+            preloader.style.display = 'none';
+          }, 900);
+        }, 160);
+      }
+    }
 
-    setTimeout(function () {
-      preloader.classList.add('is-done');
-      document.body.classList.remove('is-preloading');
-      setTimeout(function () {
-        preloader.style.display = 'none';
-      }, 450);
-    }, 1480);
+    requestAnimationFrame(step);
   }
-
   function bootAiTheme() {
     enforceDarkOnly();
     initAiBootPreloader();
