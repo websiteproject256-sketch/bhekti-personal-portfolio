@@ -5051,6 +5051,114 @@ if (body) body.innerHTML = '';
       '</a>';
   }
 
+  const FOLD_PATHS = [
+    [
+      'M4 12 Q2 11 4 10.4 L26 3.8 Q29 3 28 6 L21 28 Q20.4 30 19.3 28 L14 18 Q13.8 17.5 13.2 17.2 Z',
+      'M4 11 Q2 10 4 10 L28 9 Q30 9 28 11 L9 23 Q7 24 8 22 L12 16 Q12.5 15 11 14.5 Z',
+      'M4 9 Q2 7 5 7.4 L29 11 Q31 11.4 29 13 L9 27 Q7 28 8 26 L11 16 Q11.2 15.4 10.5 15 Z'
+    ],
+    ['M14 18 L27.5 4.5', 'M12 15 L28 10', 'M11 15.5 L29 12'],
+    ['M14 18 L14 18 L14 18', 'M12 15 L9 22 L15 18', 'M11 15.5 L16 22 L17 14.5']
+  ];
+
+  function triggerFoldSend(btn, onSend) {
+    if (!btn || btn.dataset.fsLock === 'true') return;
+    btn.dataset.fsLock = 'true';
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const foldDuration = reduce ? 0 : 480;
+    const flightDuration = reduce ? 0 : 570;
+    const resetDelay = 1700;
+
+    const textEl = btn.querySelector('.fold-send__text');
+    const srEl = btn.querySelector('.fold-send__sr');
+    const p0 = btn.querySelector('.fold-send__path-0');
+    const p1 = btn.querySelector('.fold-send__path-1');
+    const p2 = btn.querySelector('.fold-send__path-2');
+
+    const defaultLabel = textEl ? textEl.textContent : '';
+    const pendingLabel = currentLang === 'id' ? 'Mengirim' : 'Sending';
+    const successLabel = currentLang === 'id' ? 'Terkirim' : 'Sent';
+    const retryLabel = currentLang === 'id' ? 'Coba lagi' : 'Try again';
+
+    const setPaths = function (idx, showFoldShadow) {
+      if (p0) p0.setAttribute('d', FOLD_PATHS[0][idx]);
+      if (p1) p1.setAttribute('d', FOLD_PATHS[1][idx]);
+      if (p2) {
+        p2.setAttribute('d', FOLD_PATHS[2][idx]);
+        p2.style.opacity = showFoldShadow ? '0.85' : '0';
+      }
+    };
+
+    const setStage = function (stage) {
+      btn.setAttribute('data-state', stage);
+      if (srEl) {
+        srEl.textContent =
+          stage === 'done' ? successLabel :
+          stage === 'error' ? retryLabel :
+          (stage === 'fold' || stage === 'wait' || stage === 'fly') ? pendingLabel : '';
+      }
+    };
+
+    let folded = false;
+    let result = 'pending';
+
+    const finish = function () {
+      setStage('done');
+      if (textEl) textEl.textContent = successLabel;
+      setTimeout(function () {
+        setPaths(0, false);
+        setStage('ready');
+        if (textEl) textEl.textContent = defaultLabel;
+        btn.dataset.fsLock = 'false';
+      }, resetDelay);
+    };
+
+    const settle = function () {
+      if (!folded) return;
+      if (result === 'pending') {
+        setStage('wait');
+        return;
+      }
+      if (result === 'failed') {
+        setPaths(0, false);
+        setStage('error');
+        if (textEl) textEl.textContent = retryLabel;
+        btn.dataset.fsLock = 'false';
+        return;
+      }
+      if (!flightDuration) {
+        finish();
+        return;
+      }
+      setStage('fly');
+      setTimeout(finish, flightDuration);
+    };
+
+    setStage('fold');
+    if (foldDuration > 0) {
+      setTimeout(function () { setPaths(1, true); }, Math.round(foldDuration * 0.45));
+      setTimeout(function () {
+        setPaths(2, true);
+        folded = true;
+        settle();
+      }, foldDuration);
+    } else {
+      folded = true;
+    }
+
+    Promise.resolve()
+      .then(function () { return onSend && onSend(); })
+      .then(function () {
+        result = 'sent';
+        settle();
+      })
+      .catch(function () {
+        result = 'failed';
+        settle();
+      });
+  }
+
   function initDirectContactForm() {
     const form = document.getElementById('direct-contact-form');
     if (!form) return;
@@ -5092,16 +5200,21 @@ if (body) body.innerHTML = '';
           '?subject=' + encodeURIComponent(subject) +
           '&body=' + encodeURIComponent(mailBody);
       } else {
+        const waBtn = document.getElementById('wa-fold-send-btn');
         const waMessage =
           (currentLang === 'id' ? 'Halo Bhekti, saya ' : 'Hi Bhekti, I am ') + name +
           ' (' + email + ').\n\n' + body;
 
-        showToast(data.labels.waRedirectToast);
-        window.open(
-          'https://wa.me/' + encodeURIComponent(SITE_CONFIG.contacts.whatsappNumber) + '?text=' + encodeURIComponent(waMessage),
-          '_blank',
-          'noopener'
-        );
+        triggerFoldSend(waBtn, function () {
+          showToast(data.labels.waRedirectToast);
+          window.open(
+            'https://wa.me/' + encodeURIComponent(SITE_CONFIG.contacts.whatsappNumber) + '?text=' + encodeURIComponent(waMessage),
+            '_blank',
+            'noopener'
+          );
+          form.reset();
+        });
+        return;
       }
 
       form.reset();
@@ -5285,21 +5398,27 @@ if (body) body.innerHTML = '';
         pinned: false
       };
 
-      userComments.unshift(newComment);
+      const commentBtn = document.getElementById('comment-fold-send-btn');
+      triggerFoldSend(commentBtn, function () {
+        userComments.unshift(newComment);
 
-      if (SITE_CONFIG.commentsApiUrl) {
-        fetch(SITE_CONFIG.commentsApiUrl, {
-          method: 'POST',
-          body: JSON.stringify(newComment)
-        }).catch(function () {});
-      } else {
-        saveLocalComments();
-      }
+        const doneAction = function () {
+          renderCommentsList();
+          form.reset();
+          resetPhotoSelection();
+          showToast(data.labels.commentAdded);
+        };
 
-      renderCommentsList();
-      form.reset();
-      resetPhotoSelection();
-      showToast(data.labels.commentAdded);
+        if (SITE_CONFIG.commentsApiUrl) {
+          return fetch(SITE_CONFIG.commentsApiUrl, {
+            method: 'POST',
+            body: JSON.stringify(newComment)
+          }).then(doneAction).catch(doneAction);
+        } else {
+          saveLocalComments();
+          doneAction();
+        }
+      });
     });
   }
 

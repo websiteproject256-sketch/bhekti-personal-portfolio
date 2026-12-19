@@ -12802,3 +12802,304 @@ main{position:relative}
 #scroll-progress{background:linear-gradient(90deg,#12335f,#d2b896)!important}
 ::selection{background:rgba(210,184,150,.35);color:#fff}
 @media(max-width:680px){body::before{inset:-35%;filter:blur(34px)}}
+
+
+/* =========================================================================
+   FOLD-SEND BUTTON (KIRIM VIA WHATSAPP & KIRIM KOMENTAR)
+   Mempertahankan palette branding aktif (Cream / Gold-Bright / Dark Ink)
+   ========================================================================= */
+.fold-send {
+  --fs-height: 50px;
+  --fs-radius: 15px;
+  --fs-glyph: 23px;
+  --fs-bg: var(--cream, #d2b896);
+  --fs-bg-hover: var(--gold-bright, #e6cfae);
+  --fs-color: #0a0a0a;
+  --fs-border: var(--border-strong, rgba(210, 184, 150, 0.5));
+  --fs-shadow: 0 10px 26px rgba(210, 184, 150, 0.22);
+  --fs-shadow-hover: 0 14px 34px rgba(230, 207, 174, 0.34);
+  --fs-success: #0a0a0a;
+  --fs-error: #991b1b;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--fs-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fs-color);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border-radius: var(--fs-radius);
+  cursor: pointer;
+  user-select: none;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.fold-send:active:not([data-state="fold"]):not([data-state="wait"]):not([data-state="fly"]):not([data-state="done"]) {
+  transform: scale(0.965);
+}
+
+.fold-send[data-state="fold"],
+.fold-send[data-state="wait"],
+.fold-send[data-state="fly"] {
+  cursor: progress;
+}
+
+.fold-send[data-state="done"] {
+  cursor: default;
+}
+
+.fold-send__surface {
+  position: absolute;
+  inset: 0;
+  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  background: var(--fs-bg);
+  border: 1px solid var(--fs-border);
+  border-radius: var(--fs-radius);
+  box-shadow: var(--fs-shadow);
+  transition:
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.07s,
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.07s,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  pointer-events: none;
+}
+
+.fold-send:hover .fold-send__surface {
+  background: var(--fs-bg-hover);
+  box-shadow: var(--fs-shadow-hover);
+}
+
+/* Collapse ke bentuk kapsul saat fold / wait / fly */
+.fold-send[data-state="fold"] .fold-send__surface,
+.fold-send[data-state="wait"] .fold-send__surface,
+.fold-send[data-state="fly"] .fold-send__surface {
+  width: calc(var(--fs-height) + 12px);
+  border-radius: 19px;
+}
+
+/* Ukuran kapsul saat selesai (done) */
+.fold-send[data-state="done"] .fold-send__surface {
+  width: min(100%, 164px);
+  border-radius: var(--fs-radius);
+}
+
+.fold-send__row {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.fold-send[data-state="fold"] .fold-send__row,
+.fold-send[data-state="wait"] .fold-send__row,
+.fold-send[data-state="fly"] .fold-send__row {
+  gap: 0;
+}
+
+.fold-send__tile {
+  position: relative;
+  width: var(--fs-glyph);
+  height: var(--fs-glyph);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  perspective: 220px;
+}
+
+.fold-send__plane {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.fold-send__paper,
+.fold-send__status,
+.fold-send__trail {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fold-send__trail {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fold-send__status {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.65) rotate(-10deg);
+  pointer-events: none;
+}
+
+.fold-send__status--done {
+  color: var(--fs-success);
+}
+
+.fold-send__status--error {
+  color: var(--fs-error);
+}
+
+/* Sembunyikan pesawat saat done/error */
+.fold-send[data-state="done"] .fold-send__plane,
+.fold-send[data-state="error"] .fold-send__plane {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+/* Tampilkan ikon centang saat done */
+.fold-send[data-state="done"] .fold-send__status--done {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.fold-send__check {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+}
+
+.fold-send[data-state="done"] .fold-send__check {
+  animation: fsCheckDraw 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Tampilkan ikon retry saat error */
+.fold-send[data-state="error"] .fold-send__status--error {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+/* Animasi lipat kertas (fold) */
+.fold-send[data-state="fold"] .fold-send__paper {
+  animation: fsPaperFold 0.48s ease-in-out forwards;
+}
+
+/* Animasi menunggu (wait) */
+.fold-send[data-state="wait"] .fold-send__plane {
+  animation: fsPlaneWait 1.15s ease-in-out infinite;
+}
+
+/* Animasi terbang (fly) + jejak angin (trail) */
+.fold-send[data-state="fly"] .fold-send__plane {
+  animation: fsPlaneFly 0.57s ease-in forwards;
+}
+
+.fold-send[data-state="fly"] .fold-send__trail {
+  opacity: 1;
+}
+
+.fold-send[data-state="fly"] .fold-send__trail-path {
+  stroke-dasharray: 36 180;
+  animation: fsTrailFly 0.57s ease-in forwards;
+}
+
+/* Label teks */
+.fold-send__label {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  max-width: 240px;
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0px);
+  transition:
+    max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.07s,
+    opacity 0.18s ease 0.1s,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.24s ease;
+}
+
+.fold-send[data-state="fold"] .fold-send__label,
+.fold-send[data-state="wait"] .fold-send__label,
+.fold-send[data-state="fly"] .fold-send__label {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  filter: blur(3px);
+  transition:
+    max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.07s,
+    opacity 0.09s ease,
+    transform 0.24s ease,
+    filter 0.2s ease;
+}
+
+.fold-send__text {
+  white-space: nowrap;
+}
+
+.fold-send__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fsPaperFold {
+  0%   { transform: scale(1) rotate(0deg) rotateX(0deg) rotateY(0deg); }
+  50%  { transform: scale(0.86) rotate(-16deg) rotateX(58deg) rotateY(20deg); }
+  80%  { transform: scale(0.96) rotate(-4deg) rotateX(-10deg) rotateY(4deg); }
+  100% { transform: scale(1) rotate(0deg) rotateX(0deg) rotateY(0deg); }
+}
+
+@keyframes fsPlaneWait {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-2px) rotate(-4deg); }
+}
+
+@keyframes fsPlaneFly {
+  0%   { transform: translate(0, 0) rotate(0deg) rotateX(0deg) scale(1); opacity: 1; }
+  18%  { transform: translate(-6px, 2px) rotate(6deg) rotateX(23deg) scale(0.94); opacity: 1; }
+  46%  { transform: translate(18px, -5px) rotate(-6deg) rotateX(4deg) scale(1.1); opacity: 1; }
+  74%  { transform: translate(67px, -38px) rotate(-23deg) rotateX(-24deg) scale(0.94); opacity: 0.92; }
+  100% { transform: translate(118px, -110px) rotate(-43deg) rotateX(-55deg) scale(0.55); opacity: 0; }
+}
+
+@keyframes fsTrailFly {
+  0%   { stroke-dashoffset: 36; opacity: 0; }
+  40%  { stroke-dashoffset: 10; opacity: 0.5; }
+  70%  { stroke-dashoffset: -48; opacity: 0.36; }
+  100% { stroke-dashoffset: -165; opacity: 0; }
+}
+
+@keyframes fsCheckDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-send,
+  .fold-send__surface,
+  .fold-send__label,
+  .fold-send__plane,
+  .fold-send__paper,
+  .fold-send__status,
+  .fold-send__check,
+  .fold-send__trail-path {
+    animation: none !important;
+    transition: none !important;
+  }
+}

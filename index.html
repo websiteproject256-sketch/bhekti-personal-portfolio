@@ -209,9 +209,33 @@
                 </div>
 
                 <div class="form-send-actions">
-                  <button type="submit" data-channel="whatsapp" class="btn btn-primary btn-full">
-                    <span>➤</span>
-                    <span data-i18n="contact.sendWa">Kirim via WhatsApp</span>
+                  <button type="submit" id="wa-fold-send-btn" data-channel="whatsapp" class="fold-send btn-full" data-state="ready">
+                    <span class="fold-send__surface" aria-hidden="true"></span>
+                    <span class="fold-send__row" aria-hidden="true">
+                      <span class="fold-send__tile">
+                        <svg class="fold-send__trail" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round">
+                          <path class="fold-send__trail-path fold-send__trail-path--1" d="M-6 17 Q55 14 148 -114" stroke-width="2"></path>
+                          <path class="fold-send__trail-path fold-send__trail-path--2" d="M2 23 Q45 22 103 -42" stroke-width="1.5"></path>
+                        </svg>
+                        <span class="fold-send__plane">
+                          <svg class="fold-send__paper" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+                            <path class="fold-send__path-0" d="M4 12 Q2 11 4 10.4 L26 3.8 Q29 3 28 6 L21 28 Q20.4 30 19.3 28 L14 18 Q13.8 17.5 13.2 17.2 Z" fill="currentColor" fill-opacity="0"></path>
+                            <path class="fold-send__path-1" d="M14 18 L27.5 4.5" fill="currentColor" fill-opacity="0"></path>
+                            <path class="fold-send__path-2" d="M14 18 L14 18 L14 18" fill="currentColor" fill-opacity="0.29" stroke-width="1.45" style="opacity:0"></path>
+                          </svg>
+                        </span>
+                        <svg class="fold-send__status fold-send__status--done" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                          <path class="fold-send__check" d="M5.5 16 L12.5 23 L26.5 9"></path>
+                        </svg>
+                        <svg class="fold-send__status fold-send__status--error" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                          <path d="M5 11 A12 12 0 1 1 5 21 M5 4 V12 H13"></path>
+                        </svg>
+                      </span>
+                      <span class="fold-send__label">
+                        <span class="fold-send__text" data-i18n="contact.sendWa">Kirim via WhatsApp</span>
+                      </span>
+                    </span>
+                    <span class="fold-send__sr" role="status"></span>
                   </button>
                   <button type="submit" data-channel="email" class="btn btn-glass btn-full">
                     <span>✉</span>
@@ -266,9 +290,33 @@
                   <span class="upload-hint" data-i18n="comments.photoHint">Ukuran maksimal: 5MB</span>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-full">
-                  <span>➤</span>
-                  <span data-i18n="comments.submit">Kirim Komentar</span>
+                <button type="submit" id="comment-fold-send-btn" class="fold-send btn-full" data-state="ready">
+                  <span class="fold-send__surface" aria-hidden="true"></span>
+                  <span class="fold-send__row" aria-hidden="true">
+                    <span class="fold-send__tile">
+                      <svg class="fold-send__trail" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round">
+                        <path class="fold-send__trail-path fold-send__trail-path--1" d="M-6 17 Q55 14 148 -114" stroke-width="2"></path>
+                        <path class="fold-send__trail-path fold-send__trail-path--2" d="M2 23 Q45 22 103 -42" stroke-width="1.5"></path>
+                      </svg>
+                      <span class="fold-send__plane">
+                        <svg class="fold-send__paper" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+                          <path class="fold-send__path-0" d="M4 12 Q2 11 4 10.4 L26 3.8 Q29 3 28 6 L21 28 Q20.4 30 19.3 28 L14 18 Q13.8 17.5 13.2 17.2 Z" fill="currentColor" fill-opacity="0"></path>
+                          <path class="fold-send__path-1" d="M14 18 L27.5 4.5" fill="currentColor" fill-opacity="0"></path>
+                          <path class="fold-send__path-2" d="M14 18 L14 18 L14 18" fill="currentColor" fill-opacity="0.29" stroke-width="1.45" style="opacity:0"></path>
+                        </svg>
+                      </span>
+                      <svg class="fold-send__status fold-send__status--done" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                        <path class="fold-send__check" d="M5.5 16 L12.5 23 L26.5 9"></path>
+                      </svg>
+                      <svg class="fold-send__status fold-send__status--error" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+                        <path d="M5 11 A12 12 0 1 1 5 21 M5 4 V12 H13"></path>
+                      </svg>
+                    </span>
+                    <span class="fold-send__label">
+                      <span class="fold-send__text" data-i18n="comments.submit">Kirim Komentar</span>
+                    </span>
+                  </span>
+                  <span class="fold-send__sr" role="status"></span>
                 </button>
               </form>
 
